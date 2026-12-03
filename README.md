@@ -1,4 +1,20 @@
-# Daemon Deck — QOL updates
+# Daemon Deck — Watch Companion prototype
+
+Branch: `Watch-Companion` · phone v1.19.1-watch-preview · Bip 6 v0.1.0
+
+**Experimental hardware-test build. Actual Bip 6 installation and Bluetooth sync are not yet verified.** Targets device source 9765121 and the reported firmware 4.6.0.3, with Gadgetbridge 2026.11.1 / GrapheneOS Android 17. `QOL-Updates` is unchanged.
+
+[Phone preview APK](watch/downloads/daemon-deck-v1.19.1-watch-preview.apk) · [Bip 6 watch package](watch/downloads/daemon-deck-bip6-v0.1.0.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-preview.apk)
+
+[Setup, permissions, behavior and limitations](watch/README.md) · [Complete Gadgetbridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-source.zip)
+
+Read-only Today/All lists use the phone's active missions and effective due dates, with compact paging, 30-second foreground refresh and dated offline cache. Sharing is optional and off by default. No notes, images or account/cloud service. **Requires the included custom Gadgetbridge build; stock Gadgetbridge does not support this transport.** Follow the setup guide before installing; retain your existing Gadgetbridge and its local backups.
+
+Validation: 334 app/watch tests, 11 Java bridge checks, mobile sharing UI checks, Zepp bytecode compilation and both Android builds. Hardware/firmware behavior remains a test requirement.
+
+---
+
+## QOL baseline
 
 Branch: `QOL-Updates` · version 1.19.0
 

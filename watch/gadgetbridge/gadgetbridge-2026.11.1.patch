@@ -1,0 +1,74 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index b73ef7d..cb6eaab 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -134,7 +134,7 @@ android {
+     }
+ 
+     defaultConfig {
+-        applicationId "nodomain.freeyourgadget.gadgetbridge"
++        applicationId "nodomain.freeyourgadget.gadgetbridge.daemon"
+ 
+         // Note: update toolchain.languageVersion when changing targetSdk
+         //noinspection OldTargetApi
+@@ -143,8 +143,9 @@ android {
+         minSdk = 23
+ 
+         // Note: always bump BOTH versionCode and versionName!
+-        versionName "2026.11.1"
++        versionName "2026.11.1-daemon0.1.0"
+         versionCode 257
++        resValue "string", "app_name", "Gadgetbridge Daemon"
+         vectorDrawables.useSupportLibrary = true
+         buildConfigField "String", "GIT_HASH_SHORT", "\"${getGitHashShort()}\""
+         buildConfigField "String", "GIT_DIRTY_STATUS", "\"${getGitDirtyFlag()}\""
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 3ab84c7..e38b232 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -12,6 +12,7 @@
+         Request legacy Bluetooth permissions on older devices.
+         #5053 - keep the permission even on Android 12 and above
+     -->
++    <uses-permission android:name="app.daemon.deck.permission.READ_WATCH"/>
+     <uses-permission android:name="android.permission.BLUETOOTH" tools:remove="android:maxSdkVersion"/>
+     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+         android:maxSdkVersion="30"/>
+@@ -1500,6 +1501,7 @@
+     </application>
+ 
+     <queries>
++        <provider android:authorities="app.daemon.deck.watch"/>
+         <package android:name="com.google.android.apps.healthdata" />
+ 
+         <!--
+diff --git a/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/huami/zeppos/services/ZeppOsAppsService.java b/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/huami/zeppos/services/ZeppOsAppsService.java
+index e7b2bb0..550b849 100644
+--- a/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/huami/zeppos/services/ZeppOsAppsService.java
++++ b/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/huami/zeppos/services/ZeppOsAppsService.java
+@@ -87,7 +87,12 @@ public class ZeppOsAppsService extends AbstractZeppOsService {
+     }
+ 
+     private void handleJsPayload(final byte[] payload) {
+-        LOG.warn("Handling js payloads not implemented");
++        if (DaemonWatchBridge.accepts(payload)) {
++            final byte[] reply = DaemonWatchBridge.receive(getContext(), payload);
++            if (reply != null) write("Daemon Deck local mission reply", reply);
++            return;
++        }
++        LOG.debug("Unsupported watch app message ({} bytes)", payload.length);
+     }
+ 
+     private void handleAppsPayload(final byte[] payload) {
+diff --git a/app/src/mainline/res/values/strings.xml b/app/src/mainline/res/values/strings.xml
+index 82d920d..ac08c34 100644
+--- a/app/src/mainline/res/values/strings.xml
++++ b/app/src/mainline/res/values/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string translatable="false" name="pebble_content_provider">com.getpebble.android.provider</string>
++    <string translatable="false" name="pebble_content_provider">nodomain.freeyourgadget.gadgetbridge.daemon.pebble</string>
+     <string translatable="false" name="app_name">@string/application_name_generic</string>
+     <string translatable="false" name="title_activity_controlcenter">@string/title_activity_controlcenter_generic</string>
+     <string translatable="false" name="about_activity_title">@string/about_activity_title_generic</string>

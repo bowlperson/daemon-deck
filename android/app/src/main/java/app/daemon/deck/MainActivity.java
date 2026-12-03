@@ -105,6 +105,9 @@ public class MainActivity extends Activity {
             if(kind.equals("exact")&&android.os.Build.VERSION.SDK_INT>=31)startActivity(new Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM",Uri.parse("package:"+getPackageName())));
             if(kind.equals("battery"))startActivity(new Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",Uri.parse("package:"+getPackageName())));
         }catch(Exception e){Toast.makeText(MainActivity.this,"Open Android app settings to enable access",Toast.LENGTH_LONG).show();}});}
+        @JavascriptInterface public boolean isWatchEnabled(){return WatchProvider.enabled(MainActivity.this);}
+        @JavascriptInterface public void setWatchEnabled(boolean enabled){WatchProvider.setEnabled(MainActivity.this,enabled);}
+        @JavascriptInterface public boolean saveWatchSnapshot(String json){return WatchProvider.save(MainActivity.this,json);}
         @JavascriptInterface public boolean isAlarmRinging(){return AlarmService.ringing;}
         @JavascriptInterface public void dismissAlarm(){runOnUiThread(()->stopService(new Intent(MainActivity.this,AlarmService.class)));}
         @JavascriptInterface public long getLastBackgroundAt(){return getSharedPreferences("presence",0).getLong("lastBackgroundAt",0);}

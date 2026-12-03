@@ -104,3 +104,10 @@ playwright-results/
 !apk/daemon-deck-v1.18.3-qol.apk
 
 !apk/daemon-deck-v1.19.0-qol.apk
+
+# Watch build intermediates; only named reviewed downloads are published.
+watch/bip6/dist/
+!watch/downloads/daemon-deck-v1.19.1-watch-preview.apk
+!watch/downloads/gadgetbridge-daemon-2026.11.1-preview.apk
+
+*.apk.idsig
