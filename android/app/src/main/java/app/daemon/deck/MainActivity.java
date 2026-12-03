@@ -14,12 +14,14 @@ import java.io.*;
 public class MainActivity extends Activity {
     private static final String ORIGIN = "https://appassets.androidplatform.net";
     private WebView web;
+    private volatile String pendingNotificationRoute="";
     private ValueCallback<Uri[]> fileCallback;
     private String pendingBackup;
     private void hideSystemBars(){if(android.os.Build.VERSION.SDK_INT>=30){android.view.WindowInsetsController controller=getWindow().getInsetsController();if(controller!=null){controller.hide(android.view.WindowInsets.Type.systemBars());controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);}}else getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_FULLSCREEN|android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE|android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);}
     @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)hideSystemBars();if(web!=null)web.evaluateJavascript(focus?"window.daemonDungeonResume && window.daemonDungeonResume()":"window.daemonDungeonPause && window.daemonDungeonPause()",null);}
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        pendingNotificationRoute=getIntent().getStringExtra("route")==null?"":getIntent().getStringExtra("route");
         getWindow().setStatusBarColor(Color.rgb(18,23,20));
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         if(android.os.Build.VERSION.SDK_INT>=29)getWindow().setNavigationBarContrastEnforced(false);
@@ -72,9 +74,10 @@ public class MainActivity extends Activity {
         setContentView(web);hideSystemBars();
         web.loadUrl(ORIGIN+"/assets/index.html");
     }
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);pendingNotificationRoute=intent.getStringExtra("route")==null?"":intent.getStringExtra("route");if(web!=null)web.evaluateJavascript("window.daemonHandleNotification && window.daemonHandleNotification()",null);}
     private WebResourceResponse denied() { return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",null,new ByteArrayInputStream(new byte[0])); }
-    @Override protected void onPause(){if(web!=null){web.evaluateJavascript("window.daemonDungeonPause && window.daemonDungeonPause()",null);web.onPause();}super.onPause();}
-    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();hideSystemBars();if(web!=null)web.evaluateJavascript("window.daemonRefreshPermissions && window.daemonRefreshPermissions(); window.daemonDungeonResume && window.daemonDungeonResume(); window.daemonResumeQol && window.daemonResumeQol()",null);}
+    @Override protected void onPause(){getSharedPreferences("presence",0).edit().putLong("lastBackgroundAt",System.currentTimeMillis()).commit();if(web!=null){web.evaluateJavascript("window.daemonEngagementPause && window.daemonEngagementPause(); window.daemonDungeonPause && window.daemonDungeonPause()",null);web.onPause();}super.onPause();}
+    @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();hideSystemBars();if(web!=null)web.evaluateJavascript("window.daemonRefreshPermissions && window.daemonRefreshPermissions(); window.daemonDungeonResume && window.daemonDungeonResume(); window.daemonResumeQol && window.daemonResumeQol(); window.daemonEngagementResume && window.daemonEngagementResume()",null);}
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(web!=null)web.evaluateJavascript("window.daemonRefreshPermissions && window.daemonRefreshPermissions()",null);}
     public class BackupBridge {
         @JavascriptInterface public void pickAlertSound(String type,boolean upload){runOnUiThread(()->{try{Intent i;if(upload)i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);else i=new Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE,type.equals("alarm")?android.media.RingtoneManager.TYPE_ALARM:android.media.RingtoneManager.TYPE_NOTIFICATION).putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT,false);startActivityForResult(i,upload?32:31);}catch(Exception e){Toast.makeText(MainActivity.this,"No audio picker available",Toast.LENGTH_SHORT).show();}});}
@@ -104,6 +107,11 @@ public class MainActivity extends Activity {
         }catch(Exception e){Toast.makeText(MainActivity.this,"Open Android app settings to enable access",Toast.LENGTH_LONG).show();}});}
         @JavascriptInterface public boolean isAlarmRinging(){return AlarmService.ringing;}
         @JavascriptInterface public void dismissAlarm(){runOnUiThread(()->stopService(new Intent(MainActivity.this,AlarmService.class)));}
+        @JavascriptInterface public long getLastBackgroundAt(){return getSharedPreferences("presence",0).getLong("lastBackgroundAt",0);}
+        @JavascriptInterface public String getBillboardEvents(){return BillboardStore.peek(MainActivity.this);}
+        @JavascriptInterface public void ackBillboardEvents(String ids){BillboardStore.ack(MainActivity.this,ids);}
+        @JavascriptInterface public String getNotificationRoute(){return pendingNotificationRoute;}
+        @JavascriptInterface public void ackNotificationRoute(String route){if(pendingNotificationRoute.equals(route))pendingNotificationRoute="";}
         @JavascriptInterface public String setAlarms(String json){try{String error=Alarms.set(MainActivity.this,json);return new org.json.JSONObject().put("error",error).toString();}catch(Exception e){return "{\"error\":\"Scheduling failed\"}";}}
         @JavascriptInterface public void testAlarm(){try{org.json.JSONArray plan=new org.json.JSONArray(getSharedPreferences("alarms",0).getString("plan","[]"));plan.put(new org.json.JSONObject().put("id","test").put("at",System.currentTimeMillis()+5000).put("title","Daemon Deck / test").put("body","Alarm channel operational."));Alarms.set(MainActivity.this,plan.toString());}catch(Exception ignored){}}
 

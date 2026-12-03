@@ -1,4 +1,12 @@
-# Latest Android build / v1.18.3
+# Latest Android build / v1.19.0
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.19.0-qol.apk)
+
+## v1.19.0 — Catch-up Review, Billboard and Attribute progress rows
+
+Inactive days mean 0–2 completed quests; 3+ is active. Catch-up Review offers missed occurrences from the previous seven days, including auto-failed repeats, for full rewards once. Its two-hour window survives closing, restart and backup transfer, with notification links at opening, one hour left and thirty minutes left. Deck's dated Billboard keeps app notices, status labels, alarm badges and expired-review explanations. Last-seen/presence and claim history travel in full app JSON backups. Expanded Attribute detail now uses grouped horizontal Skill bars. [Setup, rules, exports and validation](../docs/ENGAGEMENT.md).
+
+# Previous Android build / v1.18.3
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.18.3-qol.apk)
 

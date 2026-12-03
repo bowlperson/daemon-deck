@@ -1,8 +1,12 @@
 # Daemon Deck — QOL updates
 
-Branch: `QOL-Updates` · version 1.18.3
+Branch: `QOL-Updates` · version 1.19.0
 
-[Download the QOL APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.18.3-qol.apk)
+[Download the QOL APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.19.0-qol.apk)
+
+## v1.19.0 — Catch-up Review, Billboard and Attribute progress rows
+
+Inactive days mean 0–2 completed quests; 3+ is active. Catch-up Review offers missed occurrences from the previous seven days, including auto-failed repeats, for full rewards once. Its two-hour window survives closing, restart and backup transfer, with notification links at opening, one hour left and thirty minutes left. Deck's dated Billboard keeps app notices, status labels, alarm badges and expired-review explanations. Last-seen/presence and claim history travel in full app JSON backups. Expanded Attribute detail now uses grouped horizontal Skill bars. [Setup, rules, exports and validation](docs/ENGAGEMENT.md).
 
 **v1.18.3 — Jet nerf:** +1 bonus mana per Attribute collected in a clear, rather than doubling every circuit. A 3-circuit clear gives 4 mana; Batteries give 3 instead of 4. Locks, Field Patch restrictions, 30-mana caps, encounter duration and prices remain unchanged. Existing active Jet buffs use the new rules immediately. 304 tests and Android build pass.
 

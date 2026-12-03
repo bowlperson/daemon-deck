@@ -102,3 +102,5 @@ playwright-results/
 !apk/daemon-deck-v1.18.2-qol.apk
 
 !apk/daemon-deck-v1.18.3-qol.apk
+
+!apk/daemon-deck-v1.19.0-qol.apk
