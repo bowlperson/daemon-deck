@@ -1,14 +1,14 @@
 # Daemon Deck — Watch Companion
 
-Branch: `Watch-Companion` · phone **1.20.0-watch** · Bip 6 **0.2.0** · bridge **2026.11.1-daemon0.2.0**
+Branch: `Watch-Companion` · phone **1.20.0-watch** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](watch/downloads/daemon-deck-v1.20.0-watch.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.0.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](watch/downloads/daemon-deck-v1.20.0-watch.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**Update all three and open the phone app once. No re-pairing needed when updating the existing Daemon bridge.** [Setup, privacy, offline rules and limits](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
+**Already using phone 1.20.0-watch and bridge 0.2.0? Only update the watch app for this release.** It now targets your confirmed source **10158337** and uses an 8% inset for the rounded screen. The timestamp fits beside the page count, eliminating the off-screen footer that made the mission board scroll. Long Info/upload pages still scroll naturally. New installs need all three components and one phone-app launch. [Setup, privacy, offline rules and limits](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
 
 Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
 
-Validation: 349 tests, 12 bridge checks, worker/browser checks, and native/watch builds.
+Validation: 351 tests, 12 bridge checks, worker/browser checks, and native/watch builds.
 
 New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
 

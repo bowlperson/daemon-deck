@@ -5,8 +5,8 @@
     "appName": "Daemon Deck",
     "appType": "app",
     "version": {
-      "code": 2,
-      "name": "0.2.0"
+      "code": 3,
+      "name": "0.2.1"
     },
     "icon": "icon.png",
     "vender": "Daemon Deck",
@@ -33,7 +33,7 @@
       },
       "platforms": [
         {
-          "deviceSource": 9765121
+          "deviceSource": 10158337
         }
       ],
       "designWidth": 390

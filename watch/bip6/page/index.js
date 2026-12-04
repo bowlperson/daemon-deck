@@ -7,6 +7,7 @@ import * as pageApi from '@zos/page';
 import {frame,readFrame,validPage} from '../lib/wire';
 import {makeCompletion,sameOccurrence,validCompletion,finishedStatuses} from '../lib/queue';
 import {iconFiles} from '../lib/icons';
+import {insetWidget} from '../lib/layout';
 const C={bg:0x080b10,panel:0x131b25,text:0xe4edf4,muted:0x94a7b8,signal:0xe6b800,warn:0xffaa66};
 Page({
  onInit(){
@@ -17,7 +18,7 @@ Page({
   interaction.onGesture(event=>{if(event===interaction.GESTURE_LEFT||event===interaction.GESTURE_RIGHT){this.ignoreTap=Date.now()+350;if(this.view==='list')this.turn(event===interaction.GESTURE_LEFT?1:-1);else if(event===interaction.GESTURE_RIGHT){this.view='list';this.draw();}return true;}return false;});
  },
  build(){ui.setStatusBarVisible(false);this.draw();this.sync();this.poll=setInterval(()=>{if(this.view==='list'&&!this.uploading)this.sync();},30000);},
- widget(type,props){const w=ui.createWidget(type,props);this.widgets.push(w);return w;},
+ widget(type,props){const background=type===ui.widget.FILL_RECT&&props.x===0&&props.y===0&&props.w===390&&props.h===450;const fitted=background?props:insetWidget(props);if(type===ui.widget.IMG)fitted.auto_scale=true;const w=ui.createWidget(type,fitted);this.widgets.push(w);return w;},
  text(text,x,y,w,h,size=18,color=C.text){return this.widget(ui.widget.TEXT,{x,y,w,h,text:String(text??''),text_size:size,color,text_style:ui.text_style.WRAP});},
  button(text,x,y,w,h,click,selected=false){return this.widget(ui.widget.BUTTON,{x,y,w,h,text,text_size:18,color:selected?C.bg:C.text,normal_color:selected?C.signal:C.panel,press_color:0x625220,radius:8,click_func:()=>{setTimeout(()=>{if(Date.now()<(this.ignoreTap||0))return;click();},80);}});},
  startDraw(){this.widgets.forEach(w=>ui.deleteWidget(w));this.widgets=[];pageApi.scrollTo({y:0});this.widget(ui.widget.FILL_RECT,{x:0,y:0,w:390,h:450,color:C.bg});},
@@ -40,10 +41,10 @@ Page({
    const title=this.text(r.title,63,y+5,300,47,20),sub=this.text(pending?'✓ Saved · upload pending':(r.kind==='side'?'SIDE':'MAIN')+' · '+r.dueLabel,63,y+52,300,23,16,pending?C.signal:r.overdue?C.warn:C.muted);
    for(const w of [title,sub])this.cardTap(w,r);
   });else this.text(p?'No '+(this.mode==='today'?'missions due today':'active missions'):'Open Daemon Deck on the phone once after updating. Cached missions will stay available offline.',22,150,346,170,21,C.muted);
-  this.text(p?(p.total?`${this.page+1} / ${Math.ceil(p.total/3)} · ${p.total} quests`:'0 missions'):'No cached missions',16,380,350,21,14,C.muted);
+  this.text(p?(p.total?`${this.page+1} / ${Math.ceil(p.total/3)} · ${p.total} quests`:'0 missions'):'No cached missions',16,380,164,21,14,C.muted);
+  if(stamp)this.text(`${stamp.getMonth()+1}/${stamp.getDate()} ${('0'+stamp.getHours()).slice(-2)}:${('0'+stamp.getMinutes()).slice(-2)}`,184,380,190,21,14,C.muted);
   this.button(this.busy?'Syncing…':'Sync',14,407,100,35,()=>this.sync());
   this.button(`Upload (${this.queue.length})`,122,407,254,35,()=>{this.view='upload';this.draw();},this.queue.length>0);
-  if(stamp)this.text(`Updated ${stamp.getMonth()+1}/${stamp.getDate()} ${('0'+stamp.getHours()).slice(-2)}:${('0'+stamp.getMinutes()).slice(-2)}`,16,455,358,24,14,C.muted);
   if(this.connected&&!this.busy)setTimeout(()=>this.fetchNextIcon(),0);
  },
  cardTap(w,r){let start=null;w.addEventListener(ui.event.CLICK_DOWN,e=>{start=e;});w.addEventListener(ui.event.CLICK_UP,e=>{if(start&&e&&Math.hypot(e.x-start.x,e.y-start.y)>16)return;setTimeout(()=>{if(Date.now()<(this.ignoreTap||0))return;this.selected=r;this.view='actions';this.draw();},80);});},

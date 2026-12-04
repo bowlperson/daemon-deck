@@ -1,10 +1,10 @@
 {
   "name": "daemon-deck-bip6",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "zpm build -p . -t bip6 --sources 9765121 --jsc bin --prune true --compress true --ip false"
+    "build": "zpm build -p . -t bip6 --sources 10158337 --jsc bin --prune true --compress true --ip false"
   },
   "devDependencies": {
     "@zeppos/zpm": "3.5.0"

@@ -1,14 +1,22 @@
 # Bip 6 companion — missions, Info and completion uploads
 
-Branch: `Watch-Companion`. Phone **1.20.0-watch**, watch **0.2.0**, bridge **2026.11.1-daemon0.2.0**. Targets Bip 6 source **9765121**, the reported firmware **4.6.0.3**, and GrapheneOS / Android 17.
+Branch: `Watch-Companion`. Phone **1.20.0-watch**, watch **0.2.1**, bridge **2026.11.1-daemon0.2.0**. Targets Bip 6 source **10158337**, the reported firmware **4.6.0.3**, and GrapheneOS / Android 17.
 
 The user confirmed that the first version's mission sync works on their watch. This release adds new completion/background behavior and watch UI that still need a physical-device check.
 
-## Update all three components
+## Watch-only 0.2.1 update
+
+If phone 1.20.0-watch and bridge 0.2.0 are already installed, only install the new watch package. Upload pending completions first, then update in place without uninstalling or re-pairing. App ID and local storage keys stay the same.
+
+The package now targets the actual Gadgetbridge-reported device source **10158337** (PamirW64 / product 155, version 257). SDK metadata confirms 390×450 resolution and an 86px corner radius. The compiler image headers match the prior variant, so existing phone-side uploaded-icon previews remain compatible.
+
+Content is scaled to 92% around the center. The full-screen background remains 390×450. The last-sync timestamp moved from y=455 (outside the screen) into the page-count row. Fixed mission/action/confirmation screens fit within the rounded display. No scroll lock or swallowed vertical gestures is introduced; long Info and saved-upload lists still extend and scroll naturally. Fonts and icons scale with their containers. Physical edge/font rendering still needs a look on the watch.
+
+## Components for a first installation
 
 1. [Daemon Deck phone APK](downloads/daemon-deck-v1.20.0-watch.apk). Update the existing phone app, then **open it once**. This initializes the revisioned local state used by background completion. Keep your usual JSON backup.
 2. [Gadgetbridge Daemon APK](downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk). Update the existing Daemon bridge; it uses the same package and signing certificate. No re-pairing is required for this update. Keep the original stock Gadgetbridge disconnected while using Daemon. The unused display-over-other-apps permission has been removed.
-3. [Bip 6 watch package](downloads/daemon-deck-bip6-v0.2.0.zab). Download to the phone and open with the connected Daemon bridge's FW/App installer. This is an app package, not firmware. Keep the same watch app ID; do not uninstall it to update.
+3. [Bip 6 watch package](downloads/daemon-deck-bip6-v0.2.1.zab). Download to the phone and open with the connected Daemon bridge's FW/App installer. This is an app package, not firmware. Keep the same watch app ID; do not uninstall it to update.
 
 [Complete corresponding Gadgetbridge source](downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip) · [Bridge patch and build notes](gadgetbridge/README.md) · [Download checksums](downloads/SHA256SUMS)
 
