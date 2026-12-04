@@ -1,10 +1,95 @@
-# Daemon Deck — Dungeon
+# Daemon Deck — Watch Companion
 
-Branch: `Dungeon_Focus` · version 1.12.0
+Branch: `Watch-Companion` · phone **1.20.0-watch** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Download the Dungeon APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/Dungeon_Focus/apk/daemon-deck-v1.12.0-dungeon.apk)
+[Phone APK](watch/downloads/daemon-deck-v1.20.0-watch.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-Dungeon now uses weighted random encounters (starting 60% Low / 30% Mid / 10% High), progressive odds every five wins, fixed 28-damage Strike gems, revised player abilities and character-specific enemy loadouts/criticals. Staged swaps and viscous mana particles make turns easier to follow. A compact header, collapsible enemy card, mana-icon ability controls, Zen and an always-open log focus the game screen. All 43 enemies now use simple Lucide symbols matching the existing library, including Dog for Mongrel and Bear Face for Yao Guai. [Preview the icons](docs/ICON-SOURCES.md). All icons are reusable. Circuit art is centered and mana counters rise in order as particles arrive. Dungeon can mirror linked Attribute icons/images. Read the [full rules and validation](docs/DUNGEON.md). Android version code 38, same signing certificate. Physical-device testing remains pending.
+**Already using phone 1.20.0-watch and bridge 0.2.0? Only update the watch app for this release.** It now targets your confirmed source **10158337** and uses an 8% inset for the rounded screen. The timestamp fits beside the page count, eliminating the off-screen footer that made the mission board scroll. Long Info/upload pages still scroll naturally. New installs need all three components and one phone-app launch. [Setup, privacy, offline rules and limits](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
+
+Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
+
+Validation: 351 tests, 12 bridge checks, worker/browser checks, and native/watch builds.
+
+New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
+
+---
+
+## QOL baseline
+
+Branch: `QOL-Updates` · version 1.19.0
+
+[Download the QOL APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.19.0-qol.apk)
+
+## v1.19.0 — Catch-up Review, Billboard and Attribute progress rows
+
+Inactive days mean 0–2 completed quests; 3+ is active. Catch-up Review offers missed occurrences from the previous seven days, including auto-failed repeats, for full rewards once. Its two-hour window survives closing, restart and backup transfer, with notification links at opening, one hour left and thirty minutes left. Deck's dated Billboard keeps app notices, status labels, alarm badges and expired-review explanations. Last-seen/presence and claim history travel in full app JSON backups. Expanded Attribute detail now uses grouped horizontal Skill bars. [Setup, rules, exports and validation](docs/ENGAGEMENT.md).
+
+**v1.18.3 — Jet nerf:** +1 bonus mana per Attribute collected in a clear, rather than doubling every circuit. A 3-circuit clear gives 4 mana; Batteries give 3 instead of 4. Locks, Field Patch restrictions, 30-mana caps, encounter duration and prices remain unchanged. Existing active Jet buffs use the new rules immediately. 304 tests and Android build pass.
+
+**v1.18.2:** refined the chess icon to use centered, explicit line geometry. The four new icons use the same 24px grid, 1.6px stroke, rounded line ends and theme color as the shared collection. The Exchange single-currency fix is included.
+
+## v1.18.1 — Routine/game icons and Exchange balance cleanup
+
+Added four consistent 24px line icons: Inhaler, Syringe, Checkered board and Chess (king). All 266 shared icon choices work in the existing selectors, including Dungeon item customization. Existing saved icon IDs remain unchanged.
+
+The Exchange balance retains its leading Eurodollar icon and now formats only the numeric amount beside it, removing the redundant second currency prefix. Header balances and ordinary prices still use their single currency prefix.
+
+304 tests pass. Mobile checks confirm exactly one Eurodollar symbol in the balance banner, all four icon choices and persistent Inhaler selection. Android compilation and exact bundled-asset parity pass.
+
+## v1.18.0 — Compact Dungeon shop and optional item icons
+
+Dungeon consumables use compact adjacent cards (two columns on phones). Short effect summaries, prices, free-use counts and activation remain visible. The diamond button opens full rules and optional icon editing: existing icon library, custom symbol or uploaded PNG/JPEG/WebP/GIF. Save/clear changes explicitly; choices persist in backups. Assigned icons replace active consumable text on the player card with small accessible icons; unassigned buffs retain text. Stimpack has no ongoing buff to display.
+
+Prices are Stimpack 9,000 €$, Buffout 7,000 €$, Jet 9,000 €$ and Med-X 11,000 €$. Free uses remain free. Overall loot chances stay Mid 35% / High 65%. Given a drop, Stimpack/Buffout/Jet each have 30% and Med-X 10%, identically across tiers. Thus Med-X drops on 3.5% of Mid wins or 6.5% of High wins. Nothing auto-activates on collection.
+
+304 tests pass, covering prices, deterministic loot distribution, icon backup validation and existing combat/recovery behavior. Mobile browser checks verify adjacent 143px sample cards, icon selection/save/reload, active icon versus text fallback, removal and 140% text on 320/390px viewports. Android compilation and exact bundled web-asset parity pass. Physical-device testing remains pending.
+
+## v1.17.0 — Grid Reboot fix, List typography and saved loot uses
+
+Grid Reboot clears deployed devices and pending setup together with the replaced board. This fixes the reported Battery record surviving its tile and causing repeated validation/AI failures. Verified against the exact uploaded pre-failure state and covered by a Battery/Machine Gun regression test with subsequent AI action.
+
+Appearance now has a separate **Mission List text size** slider (60–200%, default 100%), saved through the existing appearance Save flow and included in backups. It controls List typography independently of the global text-size slider; Tiles retain global typography.
+
+The death counter is removed. Zero health is displayed/logged as **Downed**: restore health to continue. Only enemy timeout fails an encounter. Internal legacy status names and historical records remain compatible; no progress or old streak records are rewritten.
+
+Mid/High drops now select only Stimpack, Buffout, Jet or Med-X, retaining the 35%/65% chances. Each successful drop banks **one free use**, carried between encounters and saved in backups. Drops never activate automatically and never consume user-made reward stock. Existing user reward inventories remain intact. Each Dungeon shop item shows its free-use count; **Use free** applies the item on demand, consuming one credit only after successful application and charging no Eurodollars. Once free uses are exhausted, its normal Buy & use price returns. Failed/duplicate uses consume neither inventory nor money. Ongoing buffs still cannot stack with themselves.
+
+Validation: 301 tests, independent slider save/reload, free-use shop/count/activation/no-charge browser checks, removed-counter checks, Android compilation and bundled-asset parity. Physical-device testing remains pending.
+
+**v1.16.0 — Diagnostics & compact layouts:** Export Dungeon diagnostics from failure popups or Config → Dungeon recovery. Captures recent before/after combat state before repair, with privacy redaction and copyable summaries. Deck is a compact retro terminal matching the Attribute Network panel. Mission List now uses real compact rows, scaling with text settings and retaining all metadata except tags. [Reporting guide and validation](docs/DUNGEON-DIAGNOSTICS.md).
+
+## v1.15.0 — Operator terminal and encounter consumables
+
+Deck is now a cyberpunk biometric terminal: name/designation, level, XP, balance, completed and overdue missions, health/Vitals, Attribute network and activity. Character creation is replaced by identity editing; existing character data remains in backups for compatibility. The body illustration has been removed entirely; Deck now uses a full-width identity header and a grid of stat panels.
+
+Player Cloak reduces damage by 75% for its existing two enemy actions and keeps reflection. Exchange Dungeon Items are buy-and-use, requiring a current encounter:
+
+| Item | Price (€$) | Effect |
+|---|---:|---|
+| Stimpack | 5,000 | Up to 700 HP, respecting missing health and recovery capacity |
+| Buffout | 3,000 | Total combat recovery capacity becomes 2,400 HP; +10 per damaging player hit, before enemy defenses; no immediate healing |
+| Jet | 5,000 | Double mana gains, including Batteries, respecting channel caps, mana locks and Field Patch's no-mana rule |
+| Med-X | 5,000 | 50% incoming damage reduction; Cloak takes priority at 75%, without stacking |
+
+Buffout, Jet and Med-X persist for the current enemy through death, saves and board recovery; they end when the encounter ends. Repeat purchases of an active buff are rejected without charge. Jet's unfinished duration wording was interpreted as the current encounter, consistent with the other items. Buffout sets a 2,400 total budget, rather than adding 2,400; used healing is preserved. Mission XP healing still bypasses recovery limits. Player maximum HP remains 1,400.
+
+296 automated tests pass, including consumable costs, capacity, no stacking, mana gains, Med-X/Cloak priority, damage and save validation. Mobile browser checks cover the Deck, identity editor, shop and runtime errors. Android compilation and bundled-asset parity pass; physical-device testing remains pending.
+
+## v1.14.0 — Alarm dismissal and Dungeon recovery
+
+Ringing alarms expose an in-app Dismiss control and a permanent Config backup button. Combat replay validation no longer rejects otherwise valid encounter progress: invalid replay cache is dropped, with a narrow combat-history repair fallback. Config → Dungeon recovery refreshes a stuck grid and clears replay/audit data after confirmation, preserving HP, enemy HP, mana, currency, streak, healing budget and deadline. Recovery does not undo rewarded turns. Failed combat actions pause AI retry until recovery/resume.
+
+Deaths no longer break streaks. New Low/Mid/High encounters expire after 2/4/6 days; existing encounters keep their deadline. Historical death-loss records remain historical. The consecutive High-tier Boss Streak still ends after a Low/Mid victory.
+
+Exchange separates Dungeon Items and User-made Items. A Combat Stim costs 1,000 €$ and heals up to 300 HP, limited by missing HP and the shared 1,300-HP recovery budget; no charge when healing is unavailable. Mission healing still bypasses the budget.
+
+Missions have a saved Tiles/List toggle. List hides tags visually and compacts layout while retaining icons, descriptions, dates, recurrence, step progress, rewards and controls. Filters apply to both views.
+
+Validation: 291 tests; mobile browser checks for alarm bridge dismissal, saved list selection, shop sections and recovery controls; signed Android build. The exact reported save was unavailable, so the specific replay failure was not reproduced. Device alarm/full-screen behavior still needs physical-phone testing.
+
+Dungeon now uses weighted random encounters (starting 60% Low / 30% Mid / 10% High), progressive odds every five wins, fixed 28-damage Strike gems, revised player abilities and character-specific enemy loadouts/criticals. Staged swaps and viscous mana particles make turns easier to follow. A compact header, collapsible enemy card, mana-icon ability controls, Zen and an always-open log focus the game screen. All 43 enemies now use simple Lucide symbols matching the existing library, including Dog for Mongrel and Bear Face for Yao Guai. [Preview the icons](docs/ICON-SOURCES.md). All icons are reusable. Circuit art is centered and mana counters rise in order as particles arrive. Dungeon can mirror linked Attribute icons/images. Read the [full rules and validation](docs/DUNGEON.md). Android version code 39, same signing certificate. Physical-device testing remains pending.
+
+**v1.13.0 — QOL:** nine routine/health/Eurodollar icons; notification-only overdue nudges every two days by default, configurable in Reminders & alarm audio. Due date is the default sort, with app-owned dropdowns, reverse order and independent All/Calendar/Non-Calendar filtering; return/reopen resets those defaults. Recurring quests fail at the 24-hour-before-next-repeat cutoff, release successors at cycle start after failure and reject extensions past that limit. Daily quests fail at their deadline. Calendar swipes move days, weeks or months; weekly timelines move one day while the week strip moves a full week. [Rules and validation](docs/QOL.md).
 
 **v1.12.0:** five-win odds progression reaches 50% Mid/50% High at 20 wins and 100% High at 45. Small Streak History control shows dated win runs, highest records and consecutive High-tier Boss Streaks. The first death per enemy preserves streaks; a second death breaks both, while timeout also loses the encounter. Mid/High health and remaining HP in older active fights double once; rewards and player HP remain unchanged. Historical replay accounting stays original.
 
@@ -110,7 +195,7 @@ From an occurrence’s details, or the date’s agenda card, choose **Edit this 
 
 Full backups and Calendar JSON v3 preserve date overrides. ICS exports slots as real timed events, untimed entries as dates, and overridden dates with exclusions/replacement events. Daemon metadata preserves exact slot/deadline/override settings on direct round-trip; external calendar clients may omit that metadata. External arbitrary recurrence exceptions remain unsupported. Slots are restricted to one local day; repeat the quest to schedule several days.
 
-The library offers **253 named icon choices**: the original 200, 43 enemy assignments, COOL shades and six reusable object symbols. Enemy symbols use standard Lucide artwork, including exact reuse of existing library symbols where appropriate. Lucide attribution and ISC license are bundled in [icons-LICENSE.txt](dist/icons-LICENSE.txt).
+The library offers **262 named icon choices**: the original 200, 43 enemy assignments, COOL shades and six reusable object symbols. Enemy symbols use standard Lucide artwork, including exact reuse of existing library symbols where appropriate. Lucide attribution and ISC license are bundled in [icons-LICENSE.txt](dist/icons-LICENSE.txt).
 
 Validation: 56 domain tests and mobile browser checks for read-first details, subtasks/private notes, three-dot/long-press editing, creator sections, yearly recurrence, untimed entries, daily time blocks, isolated date overrides, and JSON/ICS exchange. APK compilation/signature checks pass; physical-device testing remains pending.
 
@@ -259,3 +344,5 @@ Custom fill is applied as the background color, never as an overlay/filter/opaci
 ## Deadline extensions (1.0.3)
 
 Active dated quests offer Extend due date beside Complete quest. Extensions retain the first original deadline, show both dates on the card and details, and display calendar days since the original date (or days until it when still future). The extension changes one occurrence via date overrides; recurrence anchors remain intact. Future reminders redistribute to the extended deadline. New recurring occurrences start without extension metadata.
+
+QOL validation requires a JDK on PATH for the Android/web recurrence parity test (`javac` and `java`; CI uses Java 21). Android delivery/rearming is implemented natively; web notifications remain session-only.

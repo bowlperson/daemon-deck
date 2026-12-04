@@ -82,3 +82,34 @@ playwright-results/
 !apk/daemon-deck-v1.11.0-dungeon.apk
 
 !apk/daemon-deck-v1.12.0-dungeon.apk
+
+!apk/daemon-deck-v1.13.0-qol.apk
+
+!apk/daemon-deck-v1.14.0-qol.apk
+
+!apk/daemon-deck-v1.15.0-qol.apk
+
+!apk/daemon-deck-v1.15.1-qol.apk
+
+!apk/daemon-deck-v1.16.0-qol.apk
+
+!apk/daemon-deck-v1.17.0-qol.apk
+
+!apk/daemon-deck-v1.18.0-qol.apk
+
+!apk/daemon-deck-v1.18.1-qol.apk
+
+!apk/daemon-deck-v1.18.2-qol.apk
+
+!apk/daemon-deck-v1.18.3-qol.apk
+
+!apk/daemon-deck-v1.19.0-qol.apk
+
+# Watch build intermediates; only named reviewed downloads are published.
+watch/bip6/dist/
+!watch/downloads/daemon-deck-v1.19.1-watch-preview.apk
+!watch/downloads/gadgetbridge-daemon-2026.11.1-preview.apk
+
+*.apk.idsig
+!watch/downloads/daemon-deck-v1.20.0-watch.apk
+!watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk
