@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index b73ef7d..cb6eaab 100644
+index b73ef7d..68176cd 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -134,7 +134,7 @@ android {
@@ -16,14 +16,15 @@ index b73ef7d..cb6eaab 100644
  
          // Note: always bump BOTH versionCode and versionName!
 -        versionName "2026.11.1"
-+        versionName "2026.11.1-daemon0.1.0"
-         versionCode 257
+-        versionCode 257
++        versionName "2026.11.1-daemon0.2.0"
++        versionCode 258
 +        resValue "string", "app_name", "Gadgetbridge Daemon"
          vectorDrawables.useSupportLibrary = true
          buildConfigField "String", "GIT_HASH_SHORT", "\"${getGitHashShort()}\""
          buildConfigField "String", "GIT_DIRTY_STATUS", "\"${getGitDirtyFlag()}\""
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 3ab84c7..e38b232 100644
+index 3ab84c7..9a62426 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
 @@ -12,6 +12,7 @@
@@ -34,7 +35,15 @@ index 3ab84c7..e38b232 100644
      <uses-permission android:name="android.permission.BLUETOOTH" tools:remove="android:maxSdkVersion"/>
      <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
          android:maxSdkVersion="30"/>
-@@ -1500,6 +1501,7 @@
+@@ -103,7 +104,6 @@
+     <uses-permission android:name="app.comaps.google.permission.READ_NAVIGATION_DATA" />
+ 
+     <!-- Used for starting activities from the background with intents -->
+-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+ 
+     <uses-permission android:name="android.permission.CAMERA"/>
+ 
+@@ -1500,6 +1500,7 @@
      </application>
  
      <queries>

@@ -1,64 +1,75 @@
-# Bip 6 companion — experimental local sync
+# Bip 6 companion — missions, Info and completion uploads
 
-This work lives on `Watch-Companion`; `QOL-Updates` is unchanged. It targets the user's Bip 6 device source **9765121**, Zelp firmware listing **4.6.0.3**, Gadgetbridge **2026.11.1**, and GrapheneOS / Android 17.
+Branch: `Watch-Companion`. Phone **1.20.0-watch**, watch **0.2.0**, bridge **2026.11.1-daemon0.2.0**. Targets Bip 6 source **9765121**, the reported firmware **4.6.0.3**, and GrapheneOS / Android 17.
 
-**This is a hardware-test prototype, not verified watch compatibility.** Watch installation, Zepp message routing and actual Bluetooth delivery must be checked on a Bip 6. A successful local build does not prove those three things. Do not replace your working setup just to obtain mission lists.
+The user confirmed that the first version's mission sync works on their watch. This release adds new completion/background behavior and watch UI that still need a physical-device check.
 
-## Components and downloads
+## Update all three components
 
-- [Daemon Deck phone preview](downloads/daemon-deck-v1.19.1-watch-preview.apk): same phone app ID and signing certificate as the existing Daemon Deck build; adds an optional Config → Bip 6 companion switch. Default off.
-- [Bip 6 watch package](downloads/daemon-deck-bip6-v0.1.0.zab): a Zepp mini-app, **not an Android/Wear OS APK**.
-- [Gadgetbridge Daemon preview](downloads/gadgetbridge-daemon-2026.11.1-preview.apk): separately installed local bridge, based on 2026.11.1. Stock Gadgetbridge cannot sync this mini-app. [Complete corresponding bridge source](downloads/gadgetbridge-daemon-2026.11.1-source.zip) · [patch/build instructions](gadgetbridge/README.md).
+1. [Daemon Deck phone APK](downloads/daemon-deck-v1.20.0-watch.apk). Update the existing phone app, then **open it once**. This initializes the revisioned local state used by background completion. Keep your usual JSON backup.
+2. [Gadgetbridge Daemon APK](downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk). Update the existing Daemon bridge; it uses the same package and signing certificate. No re-pairing is required for this update. Keep the original stock Gadgetbridge disconnected while using Daemon. The unused display-over-other-apps permission has been removed.
+3. [Bip 6 watch package](downloads/daemon-deck-bip6-v0.2.0.zab). Download to the phone and open with the connected Daemon bridge's FW/App installer. This is an app package, not firmware. Keep the same watch app ID; do not uninstall it to update.
 
-## Behavior
+[Complete corresponding Gadgetbridge source](downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip) · [Bridge patch and build notes](gadgetbridge/README.md) · [Download checksums](downloads/SHA256SUMS)
 
-**Today** shows active, dated quests whose effective deadline falls on the phone's local current date, including those already overdue earlier today. It excludes undated repeatable side quests and earlier days' overdue missions. **All** shows every active quest, including overdue, future and undated repeatable side quests; completed/failed quests are excluded. Both use the phone's default earliest-due order. Phone search and optional organization filters do not restrict the watch lists.
+## On the watch
 
-Three missions fit on each watch page, with Main/Side labels, deadline and overdue accent. Previous/next buttons page through the full list. Titles are shortened to 240 UTF-16 units for transmission and may be visually truncated in the compact rows. This version reads lists only; it cannot complete, edit, delete or claim mission rewards.
+- **Today / All** retain the existing phone rules: Today contains active quests due on the phone's local date; All includes all active quests, including overdue, future and undated repeatable side quests. Completed/failed quests are excluded.
+- **Swipe left/right** to page through the mission cards. Arrow buttons are gone. Titles are 20px instead of 18px; deadline text is 16px instead of 14px. Card borders carry the theme's configured urgency color beneath clear, independent text.
+- The watch's system app-name/time bar is hidden while this app is open. The compact Daemon header and filters use the full available screen. The system bar is restored when leaving.
+- Tap a card for **Complete quest** or **See info**. Completion requires confirmation and warns when it will finish remaining subtasks. Active child quests block completion, as on the phone.
+- **Info** is one vertically scrollable view: description, effective/original deadline, time slots including date overrides, recurrence, subtasks, child quests, private/calendar notes, location, manual tags, rewards, urgency/effort settings and reminders/sound names. Attribute/Skill XP and progress are omitted. The most recently opened Info page is cached for offline reading.
+- Both app launchers use the supplied terminal-mark direction, drawn as a clean gold `>_` symbol on a dark background.
 
-The watch requests data on opening, when switching Today/All or pages, when pressing Sync, and every 30 seconds **while the watch app is open**. There is no always-running watch service. The phone supplies its last saved projection; changes made on the phone refresh it. If the phone app has been closed for a long time, open it to run mission lifecycle updates before refreshing the watch.
+## Completing offline
 
-The watch caches its 20 most recently viewed pages, not every unseen mission. Offline pages show their phone update date and time. Disabling phone sharing clears the phone projection immediately and clears the watch cache **when it next connects and refreshes**. Uninstalling the watch mini-app clears its local storage. Turning off the phone switch cannot remotely erase an offline watch.
+When the phone cannot be reached, the watch says **“Phone is not connected.”** Confirming a quest saves a local completion record; it does not pretend the phone has awarded anything. Pending quests show a saved/upload-pending indicator.
+
+**Upload (N)** opens the saved records. If any were recorded during disconnection—or an acknowledgement was lost—the page warns that these are watch-side completions and explicitly asks before pushing them. Reconnection or normal automatic refresh **never silently uploads old offline completions**. Press **Push N completions** to confirm. That button can also reconnect before sending the confirmed batch.
+
+Each record stays on the watch until the phone returns a confirmed result. The exact request ID, quest occurrence, repeatable-use counter and timestamp survive app restart and retries. The phone checks its current state:
+
+- **Completed:** normal mission rewards, including XP, Eurodollars, Attribute/Skill XP and mission healing, are applied by the same engine as the phone UI.
+- **Already completed:** skip; no additional XP, money, healing or repeat generation. This also covers a repeatable quest use already credited on the phone.
+- **Changed, failed, deleted or blocked:** keep a readable record for review rather than paying or completing a different occurrence. Blocked child quests can be completed on the phone, then the upload retried. Discarding a saved record requires a separate confirmation and does not alter the phone mission.
+
+Only one unconfirmed use of a given repeatable side quest can be saved at a time. Upload it and refresh before completing the next use. Ordinary repeats have distinct occurrence IDs. Offline records older than 30 days or with an implausible future timestamp require phone review. A recorded offline completion **before** an automatic repeat cutoff can reconcile that auto-failed occurrence once, without duplicating its next quest. Manual failures and records made after the cutoff still require review. The audit retains the original failure and records the reconciliation.
+
+## Background completion
+
+The bridge calls the signature-protected phone provider. A short-lived, offscreen WebView runs the existing local engine inside the phone app process; no phone screen, cloud account, overlay or foreground-service notification is needed. The provider IPC stays open while it works. The worker does **not** start the app's UI, Dungeon AI or animations.
+
+A revisioned state store prevents the worker from overwriting newer phone changes. State and its successful completion receipt commit together in a SQLite transaction with full synchronous writes. Large state is chunked to avoid Android cursor-size limits. A retry after a lost acknowledgement returns the stored result, with no second payout. If the foreground app was editing stale data, it reloads the newer progress and asks the user to reopen that editor; unsaved editor changes are not automatically merged.
+
+The visible app checks a small revision number, rather than repeatedly loading a full backup, and refreshes health, balances, quests and reminders after watch updates. Full JSON exports continue to contain normal progress/history. On a new phone, open/import your full backup before uploading pending watch records.
+
+Actual Android cold-start/background scheduling still needs testing on the user's device. Android force-stop, unavailable WebView, device restrictions or timeouts can prevent immediate execution. Such a failure is not reported as success: the completion remains on the watch for a safe retry. Opening the phone app and retrying is the fallback.
+
+## Icons and performance
+
+All **266 shared icons** are compiled once into the watch package. Only the three visible cards render their assets. Custom text/symbol icons remain text. Uploaded PNG/JPEG/WebP/GIF icons get a **24×24 preview** on the phone; GIFs use the first frame. Previews are locally encoded into Zepp's paletted image format, with SDK-compatible row padding. Images with more than 256 colors are quantized; full original images stay on the phone.
+
+A preview is a fixed **1,856 bytes**, transferred on demand and cached by content hash. At most 64 downloaded previews are retained. No original photo is sent to the watch, and no remote image-conversion service is used. Shared PNG assets are converted by ZPM at build time.
+
+List responses remain bounded to the Zepp transport's 3,584-byte payload. Card titles are shortened for transfer; Info retrieves the full title. Info arrives in Unicode-safe 500-code-unit chunks. Descriptions, private notes and calendar notes each have a **2,000-character limit**, ending in `...` when shortened. The whole Info page is bounded to 8,000 characters, also ending in `...` if needed. Full originals remain on the phone. The watch retains 20 recently viewed list pages, one Info page and up to 250 pending completions. Upload pending records before uninstalling or replacing the watch app; uninstalling clears its local data.
 
 ## Privacy and permissions
 
-Mission **titles, effective due dates, Main/Side type and repeatable status** are projected. Private notes, descriptions, images, Attribute progress, reward balances, history, backups, pairing keys and contacts are not projected.
+Config → **Bip 6 companion** sharing remains optional and off by default on a new phone. The updated label explains that mission details, including private notes requested through Info, are shared with the paired watch. The bridge must have the same signing certificate as the phone app. Phone sharing off blocks new reads/completions; the next watch refresh clears cached lists/Info but keeps unsent completion records for the user's decision. An offline watch cannot be remotely erased.
 
-Daemon Deck gains no Internet, location, contacts or Bluetooth runtime permissions. Its exported read-only provider requires a signature permission; the bridge must be signed with the same certificate. Sharing stays off until explicitly enabled on that phone, and that consent is not restored from a JSON backup.
+No Internet, location, contacts, storage or Bluetooth runtime permission is added to Daemon Deck. The custom Gadgetbridge copy still needs its normal Bluetooth/background access. Overlay permission is not needed and is no longer declared in this build. The watch requests local storage for offline data.
 
-The custom Gadgetbridge application retains its existing Android permissions. Nearby devices/Bluetooth access and background operation may need enabling for the separately installed copy. Contacts, calls, location, notification access and Zepp cloud access are not requirements of this mission-list feature. The watch package requests local storage for its offline cache. Zelp remains useful for the existing pairing/device setup; it does not supply the missing mission transport.
-
-## Installation test procedure
-
-1. Export your Daemon Deck backup and Gadgetbridge's own database/settings backups locally. Retain the existing paired-device credentials securely; never publish pairing keys or raw Bluetooth logs.
-2. Install the Daemon phone preview first, then the matching signed **Gadgetbridge Daemon** APK. The bridge uses a different package/provider ID, so it must not overwrite stock Gadgetbridge. Keep the existing app installed for rollback.
-3. Use Gadgetbridge's supported local backup/restore procedure to configure the separate copy with your already-paired Bip 6. Stop the stock Gadgetbridge connection before connecting with the test copy. Only one companion should control the watch at a time. No factory reset or watch unpairing is part of this procedure.
-4. Download the `.zab` to the phone and open it with the connected test Gadgetbridge's **FW/App installer**. This is a mini-app installation, not a firmware update. Check that the installer identifies Daemon Deck and the correct target. Do not flash it through Zelp's firmware page.
-5. In Daemon Deck → Config, enable watch sharing, then open Daemon Deck on the watch. Check Today and All against the phone. Test a title edit, completion, a dated repeat, an undated side quest, date override, Bluetooth disconnect/reconnect, and sharing off.
-6. If it remains offline, return to the original Gadgetbridge connection. Record watch error text, whether the watch package installed, and the bridge version. Any diagnostic request should target the Daemon app ID/endpoint only, with titles, addresses and pairing credentials removed.
-
-## Validation and remaining uncertainty
-
-Automated checks cover the phone list projection, date overrides, local-day filtering, UTF-8 framing, request isolation, watch paging, delayed responses, offline fallback and sharing-off cache clearing. Native Java checks exercise the bridge protocol with real JSON parsing. The complete Gadgetbridge APK, phone Android APK and Zepp bytecode package compile. Both Android APKs have the same Daemon signing certificate. Mobile browser checks exercise the optional sharing UI.
-
-**Not yet tested:** physical Bip 6 installation/routing, Android 17 permission grants between the two real APKs, firmware behavior, Bluetooth reconnect behavior, battery use, actual watch text rendering and long-term package behavior. Zepp's packager writes its standard `expiredTime: 172800` metadata; its behavior on this firmware has not been verified. This build is for a near-term installation test, not a promise of permanent deployment.
-
-## Build the watch package
-
-With Node 22+ and npm:
+## Build and validation
 
 ```sh
+# Watch: pinned ZPM 3.5.0, Node 22+
 cd watch/bip6
 npm ci
 npm run build
 ```
 
-The pinned ZPM 3.5.0 compiler builds locally for device source 9765121. `--ip false` excludes intermediate source products. No Zepp account, preview upload or cloud mission service is used. Output is under `watch/bip6/dist/`. Source is in `bip6/`; `dist/watch.js` is the phone projection.
+To regenerate shared watch icons from their original SVG definitions, run `scripts/build-watch-icons.mjs` with `WATCH_SHARP` pointing to an installed Sharp module. Phone builds use `scripts/build-android.sh`. Bridge compilation/signing is documented separately.
 
-## Research
+Automated validation covers duplicate/occurrence/use protection, reward parity, subtasks and blockers, offline queue persistence, explicit upload consent paths, lost acknowledgements, paging/gesture behavior, status-bar visibility, Info assembly and native image/header encoding. Headless browser QA runs the actual worker module with a concurrent phone-edit conflict and lost-ACK retry. Physical GrapheneOS cold-start, new watch gestures and downloaded-image rendering remain device-test requirements.
 
-- [Gadgetbridge Zepp OS support](https://gadgetbridge.org/basics/topics/zeppos/): app package installation is supported; generic app integrations are not.
-- [Gadgetbridge Watch App Messages API](https://gadgetbridge.org/internals/automations/intents/#watch-app-messages-api): documents Garmin/Xiaomi, not Zepp OS.
-- [Exact Gadgetbridge 2026.11.1 source](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/tag/2026.11.1/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/huami/zeppos/services/ZeppOsAppsService.java): `handleJsPayload` is unimplemented.
-- [Zepp device list](https://docs.zepp.com/docs/reference/related-resources/device-list/) and [BLE API](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ble/).
-- [ZML source](https://github.com/zepp-health/zml): reference for the 16-byte app envelope. Daemon's payload is its own bounded, read-only JSON protocol, not a general Side Service runtime.
+Research: [Zepp BLE](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ble/), [square-screen status bar](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/setStatusBarVisible/), [gesture events](https://docs.zepp.com/docs/reference/device-app-api/newAPI/interaction/onGesture/), [image conversion requirement](https://docs.zepp.com/docs/reference/side-service-api/image-convert/), and [Zepp TGA layout reference](https://github.com/melianmiko/zmake/blob/master/zmake/tga_save.py). Encoding is implemented locally in `WatchImage.java`; no third-party converter code is bundled.

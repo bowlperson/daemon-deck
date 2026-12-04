@@ -1,16 +1,16 @@
-# Daemon Deck — Watch Companion prototype
+# Daemon Deck — Watch Companion
 
-Branch: `Watch-Companion` · phone v1.19.1-watch-preview · Bip 6 v0.1.0
+Branch: `Watch-Companion` · phone **1.20.0-watch** · Bip 6 **0.2.0** · bridge **2026.11.1-daemon0.2.0**
 
-**Experimental hardware-test build. Actual Bip 6 installation and Bluetooth sync are not yet verified.** Targets device source 9765121 and the reported firmware 4.6.0.3, with Gadgetbridge 2026.11.1 / GrapheneOS Android 17. `QOL-Updates` is unchanged.
+[Phone APK](watch/downloads/daemon-deck-v1.20.0-watch.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.0.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-[Phone preview APK](watch/downloads/daemon-deck-v1.19.1-watch-preview.apk) · [Bip 6 watch package](watch/downloads/daemon-deck-bip6-v0.1.0.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-preview.apk)
+**Update all three and open the phone app once. No re-pairing needed when updating the existing Daemon bridge.** [Setup, privacy, offline rules and limits](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
 
-[Setup, permissions, behavior and limitations](watch/README.md) · [Complete Gadgetbridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-source.zip)
+Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
 
-Read-only Today/All lists use the phone's active missions and effective due dates, with compact paging, 30-second foreground refresh and dated offline cache. Sharing is optional and off by default. No notes, images or account/cloud service. **Requires the included custom Gadgetbridge build; stock Gadgetbridge does not support this transport.** Follow the setup guide before installing; retain your existing Gadgetbridge and its local backups.
+Validation: 349 tests, 12 bridge checks, worker/browser checks, and native/watch builds.
 
-Validation: 334 app/watch tests, 11 Java bridge checks, mobile sharing UI checks, Zepp bytecode compilation and both Android builds. Hardware/firmware behavior remains a test requirement.
+New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
 
 ---
 

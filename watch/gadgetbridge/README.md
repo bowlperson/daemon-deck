@@ -4,7 +4,7 @@ Experimental patch against upstream tag `2026.11.1`, commit `0a56a2c2a2e9c1ceb0b
 
 Upstream Gadgetbridge and this extension are licensed **AGPL-3.0-or-later**. Preserve upstream notices and provide complete corresponding source with any distributed binary. Do not publish signing keys, pairing keys, backups or Gradle credentials.
 
-The patch adds a dedicated handler for Daemon's private test app ID **12583001**, using the existing Zepp Apps endpoint `0x00a0`. Other apps' payloads are ignored. It reads only Daemon's signature-protected snapshot provider and returns up to three compact missions per request. It exposes no new incoming Android broadcast, no network endpoint and no mission-writing action. Handshake, close and versioned list requests are the only operations.
+The patch adds a dedicated handler for Daemon's private test app ID **12583001**, using the existing Zepp Apps endpoint `0x00a0`. Other apps' payloads are ignored. It reads only Daemon's signature-protected mission provider and returns up to three compact missions per request; Info and small uploaded-icon previews are requested on demand. It exposes no incoming Android broadcast or network endpoint. The existing signature permission protects phone operations. Handshake, close, list, detail, icon and confirmed completion requests are supported. Completion IDs are passed to the phone, which owns validation, rewards and durable receipts.
 
 Package ID: `nodomain.freeyourgadget.gadgetbridge.daemon`. The Pebble provider authority is also distinct, avoiding a conflict with the installed stock app. Application label: **Gadgetbridge Daemon**. This is an unofficial fork, with manual updates; it is not an upstream/F-Droid signed update.
 
