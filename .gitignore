@@ -113,3 +113,5 @@ watch/bip6/dist/
 *.apk.idsig
 !watch/downloads/daemon-deck-v1.20.0-watch.apk
 !watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk
+
+!apk/daemon-deck-v1.21.0-qol2.apk

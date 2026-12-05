@@ -1,14 +1,16 @@
-# Daemon Deck — Watch Companion
+# Daemon Deck — QOL V2
 
-Branch: `Watch-Companion` · phone **1.20.0-watch** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
+Branch: `QOL_V2` · phone **1.21.0-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](watch/downloads/daemon-deck-v1.20.0-watch.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](apk/daemon-deck-v1.21.0-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**Already using phone 1.20.0-watch and bridge 0.2.0? Only update the watch app for this release.** It now targets your confirmed source **10158337** and uses an 8% inset for the rounded screen. The timestamp fits beside the page count, eliminating the off-screen footer that made the mission board scroll. Long Info/upload pages still scroll naturally. New installs need all three components and one phone-app launch. [Setup, privacy, offline rules and limits](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
+**QOL V2:** failed daily quests can be completed within 48 hours of their effective deadline, earning normal rewards once. The mission creator keeps core fields visible and moves optional settings into compact expandable sections. Info buttons show five-second help bubbles. Portrait dialogs are centered and capped at 65% screen height; landscape keeps most of the screen and navigation scrolls normally. [Rules and validation](docs/QOL-V2.md).
+
+Existing watch/bridge installations remain compatible; only the phone APK needs updating for QOL V2. The watch app targets your confirmed source **10158337** with an 8% rounded-screen inset. [Watch setup](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
 
 Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
 
-Validation: 351 tests, 12 bridge checks, worker/browser checks, and native/watch builds.
+Validation: 355 automated tests, creator checks at 320/390/844px with 100% and 140% text, landscape navigation checks, and a signed Android build. Physical-device testing remains pending.
 
 New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
 

@@ -1,3 +1,13 @@
+# Latest Android build / v1.21.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.21.0-qol2.apk)
+
+Failed daily quests can be completed within 48 hours of their deadline with normal rewards once. Compact mission creation retains all settings, with expandable sections and five-second info bubbles. Portrait dialogs use up to 65% screen height; landscape navigation scrolls normally. Existing watch and bridge apps remain compatible.
+
+[Rules and validation](../docs/QOL-V2.md). Update over the existing phone app; no uninstall is needed.
+
+# Previous Android builds
+
 # Latest Android build / v1.19.0
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL-Updates/apk/daemon-deck-v1.19.0-qol.apk)

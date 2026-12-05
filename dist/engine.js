@@ -76,3 +76,22 @@ export function completeCatchup(s,reviewId,id,now=new Date(),{finishSubtasks=fal
  const next=nextRepeat(m);if(next&&!s.missions.some(n=>n.seriesId===m.seriesId&&n.occurrence===next.occurrence))s.missions.push(createRepeat(m,next));
  return {xp,coins:credits,healthRestored};
 }
+
+// A failed daily occurrence can be credited for 48 hours after its effective deadline.
+export function canCompleteFailedDaily(s,m,now=Date.now()){
+ if(typeof m==='string')m=s.missions.find(q=>q.id===m);
+ if(!m||m.status!=='failed'||m.repeatable||(m.recurrence?.frequency==='none'?m.repeat:m.recurrence?.frequency||m.repeat)!=='daily')return false;
+ const age=+now-Date.parse(effectiveDeadlineForCatchup(s,m));
+ return Number.isFinite(age)&&age>=0&&age<=48*3600000&&!s.history.some(h=>h.type==='complete'&&h.missionId===m.id);
+}
+export function completeFailedDaily(s,id,now=new Date(),options={}){
+ const m=s.missions.find(q=>q.id===id);if(!canCompleteFailedDaily(s,m,+now)||options.expectedUses!==undefined&&m.completedUses!==options.expectedUses)return null;
+ if(m.subtasks.some(t=>!t.done)&&!options.finishSubtasks)throw Error('Confirm completion of the remaining subtasks.');
+ if(s.missions.some(c=>c.parent===id&&c.status==='active'))throw Error('Complete child missions first.');
+ const next=nextRepeat(m),stopped=m.recurrenceStopped;
+ m.status='active';m.recurrenceStopped=true;
+ const xp=complete(s,id,now,options);if(stopped===undefined)delete m.recurrenceStopped;else m.recurrenceStopped=stopped;m.nextRepeat=null;
+ const event=s.history[0];event.lateDaily=true;event.creditedAt=effectiveDeadlineForCatchup(s,m);event.activityDay=localDay(new Date(event.creditedAt));
+ if(next&&!s.missions.some(q=>q.seriesId===m.seriesId&&q.occurrence===next.occurrence))s.missions.push(createRepeat(m,next));
+ return xp;
+}
