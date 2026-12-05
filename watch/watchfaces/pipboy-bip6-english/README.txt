@@ -1,11 +1,13 @@
-# Pip-Boy English for Amazfit Bip 6 — 1.1.0
+# Pip-Boy English for Amazfit Bip 6 — 1.1.1
 
-An English adaptation of the watchface supplied by the user (original app ID 1018575, Fallout pip-boy 1.0.5). Original character art, animations, clock digits and sensor value digits are retained. This is an unofficial personal adaptation, not an official Fallout product.
+An English adaptation of the watchface supplied by the user (original app ID 1018575, Fallout pip-boy 1.0.5). Original character art, character animation, clock digits and sensor value digits are retained. This is an unofficial personal adaptation, not an official Fallout product.
+
+[Download watch face (.zab)](https://raw.githubusercontent.com/bowlperson/daemon-deck/refs/heads/QOL_V2/watch/watchfaces/pipboy-bip6-english/pipboy-bip6-english-1.1.1.zab) · [Alternative .bin](https://raw.githubusercontent.com/bowlperson/daemon-deck/refs/heads/QOL_V2/watch/watchfaces/pipboy-bip6-english/pipboy-bip6-english-1.1.1.bin)
 
 ## Install
 
 1. Keep the Bip 6 connected to Gadgetbridge.
-2. Open `pipboy-bip6-english-1.1.0.zab` with Gadgetbridge and install it as a watch face. If your file picker does not offer that extension, use the supplied `.bin` file: it is the extracted device package Gadgetbridge also supports.
+2. Open `pipboy-bip6-english-1.1.1.zab` with Gadgetbridge and install it as a watch face. If your file picker does not offer that extension, use the supplied `.bin` file: it is the extracted device package Gadgetbridge also supports.
 3. Select **Pip-Boy English** on the watch.
 
 The app ID matches the supplied face, so this replaces that face, not Daemon Deck. It does not change watch firmware or the Daemon Deck phone/watch app. No new repository or branch is created.
@@ -13,6 +15,8 @@ The app ID matches the supplied face, so this replaces that face, not Daemon Dec
 Target: **Bip 6, source 10158337, 390×450**, API 3.0+. A successful build does not replace a physical-watch test; this adaptation has not yet been tested on the user's watch.
 
 ## Display
+
+The original full-screen CRT sweep/green flash is removed. The background uses a static quiet scanline frame; the character animation remains.
 
 - Five stat rows: **Heart rate, Calories, Battery, Steps, Distance**. Existing row layout is retained, replacing blood oxygen with battery. Icons remain original except the replacement battery icon.
 - **STATS · ITEMS · INFO** headings and English weekdays. Headings remain decorative; no additional pages are implemented.
