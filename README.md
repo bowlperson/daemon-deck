@@ -1,5 +1,7 @@
 # Daemon Deck — QOL V2
 
+**Optional Bip 6 watch face:** [Pip-Boy English download and installation](watch/watchfaces/pipboy-bip6-english/README.md).
+
 Branch: `QOL_V2` · phone **1.21.0-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
 [Phone APK](apk/daemon-deck-v1.21.0-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
