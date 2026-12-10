@@ -1,4 +1,14 @@
-# Latest Android build / v1.24.0 QOL V2
+# Latest Android build / v1.24.1 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.24.1-qol2.apk)
+
+Mission sort dropdown now includes Urgency. Arrow up puts levels 5→1; arrow down puts 1→5. Within each level, deadlines always sort earliest first, using effective/extended deadlines. Undated quests go last within their urgency group; stable IDs break remaining ties.
+
+The new Repeatable tab sits before Failed and shows active unlimited repeatable Side Quests and daily recurrence with interval 1. Every-two-days, weekly, biweekly, monthly and yearly quests are excluded. Search, Calendar and organization filters remain applicable. Due date remains the default sort after reopening.
+
+372 tests, mobile browser sorting/tab checks and signed Android build pass. Install over the current phone app. No watch/bridge update is required.
+
+# Previous Android build / v1.24.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.24.0-qol2.apk)
 

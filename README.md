@@ -2,11 +2,13 @@
 
 **Optional Bip 6 watch face:** [Pip-Boy English download and installation](watch/watchfaces/pipboy-bip6-english/README.md).
 
-Branch: `QOL_V2` · phone **1.24.0-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
+Branch: `QOL_V2` · phone **1.24.1-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](apk/daemon-deck-v1.24.0-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](apk/daemon-deck-v1.24.1-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**QOL V2 / 1.24.0:** Notes support long-press multi-selection, single-note Edit, Select all and confirmed bulk deletion. Note and mission editors retain their full dimensions while typing and pan upward instead of shrinking; the separate notes toolbar stays at the keyboard edge.
+**QOL V2 / 1.24.1:** Missions gain Urgency sorting (↑ 5→1, ↓ 1→5; earliest due first within every group) and a Repeatable tab for active every-day quests and unlimited Side Quests. Failed remains last.
+
+**Earlier QOL V2:** Notes support long-press multi-selection, single-note Edit, Select all and confirmed bulk deletion. Note and mission editors retain their full dimensions while typing and pan upward instead of shrinking; the separate notes toolbar stays at the keyboard edge.
 
 **Earlier QOL V2:** Removed the full-width native top inset while status bars are hidden. The header now uses that row; its existing center camera gap remains. Keyboard resizing and toolbar docking are retained.
 
@@ -26,7 +28,7 @@ Existing watch/bridge installations remain compatible; only the phone APK needs 
 
 Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
 
-Validation: 369 automated tests, creator checks at 320/390/844px with 100% and 140% text, landscape navigation checks, and a signed Android build. Physical-device testing remains pending.
+Validation: 372 automated tests, creator checks at 320/390/844px with 100% and 140% text, landscape navigation checks, and a signed Android build. Physical-device testing remains pending.
 
 New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
 
