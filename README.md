@@ -2,17 +2,19 @@
 
 **Optional Bip 6 watch face:** [Pip-Boy English download and installation](watch/watchfaces/pipboy-bip6-english/README.md).
 
-Branch: `QOL_V2` · phone **1.22.0-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
+Branch: `QOL_V2` · phone **1.23.0-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](apk/daemon-deck-v1.22.0-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](apk/daemon-deck-v1.23.0-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**QOL V2 / 1.22.0:** Deck now has a local notebook between the operator card and Billboard: color-coded notes, pinned cards, full-text search, mixed text/checklists, copy, information, draft recovery and mission transfer. Link notes to existing missions for live display in Private notes. Description and XP tuning stay open in mission creation; Attributes & Skills sit above payout with redundant tag badges removed. [Notebook rules and validation](docs/NOTES.md). Earlier late-daily completion and compact-dialog updates remain included. [QOL V2 rules](docs/QOL-V2.md).
+**QOL V2 / 1.23.0:** Notes gain a keyboard-aware formatting toolbar, image attachments, automatic bullet/checklist continuation and formatting preview. Pinned cards appear once when All notes is expanded. Missions now support 20 pre-reminders; Resistance level 1 reads Sure.
+
+**Notebook:** Deck now has a local notebook between the operator card and Billboard: color-coded notes, pinned cards, full-text search, mixed text/checklists, copy, information, draft recovery and mission transfer. Link notes to existing missions for live display in Private notes. Description and XP tuning stay open in mission creation; Attributes & Skills sit above payout with redundant tag badges removed. [Notebook rules and validation](docs/NOTES.md). Earlier late-daily completion and compact-dialog updates remain included. [QOL V2 rules](docs/QOL-V2.md).
 
 Existing watch/bridge installations remain compatible; only the phone APK needs updating for QOL V2. The watch app targets your confirmed source **10158337** with an 8% rounded-screen inset. [Watch setup](watch/README.md) · [Complete bridge source](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0-source.zip)
 
 Today/All sync was confirmed working by the user. This update adds watch-side completion with confirmation, a durable offline queue and explicit upload, background phone processing, and protection against duplicate rewards. Mission cards have larger text, urgency borders and original icons. Swipe left/right to page. The watch system title/time bar is hidden, and tapping a mission offers Complete quest or a single scrollable Info view. Both apps use the new gold terminal logo. The bridge no longer requests overlay access.
 
-Validation: 361 automated tests, creator checks at 320/390/844px with 100% and 140% text, landscape navigation checks, and a signed Android build. Physical-device testing remains pending.
+Validation: 364 automated tests, creator checks at 320/390/844px with 100% and 140% text, landscape navigation checks, and a signed Android build. Physical-device testing remains pending.
 
 New background execution and watch rendering still require physical-device verification. Failures retain saved completions for retry; they never report an unconfirmed payout as successful.
 

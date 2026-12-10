@@ -1,4 +1,12 @@
-# Latest Android build / v1.22.0 QOL V2
+# Latest Android build / v1.23.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.0-qol2.apk)
+
+Notes: larger writing area, paged input toolbar above the keyboard, automatic bullet/checklist continuation, photos, formatting and preview. Pinned cards are displayed once when All notes is expanded. Maximum mission pre-reminders is 20; Resistance level 1 is Sure.
+
+Formatting uses lightweight text markers, displayed as styling in Preview and saved notes. Images are compressed locally and included in backups. Physical Android keyboard testing remains pending. [Notebook details](../docs/NOTES.md).
+
+# Previous Android build / v1.22.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.22.0-qol2.apk)
 

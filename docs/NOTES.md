@@ -1,3 +1,13 @@
+# Notes toolbar update — 1.23.0-qol2
+
+The writing area expands within the existing note dialog. A note-only toolbar offers bullets, checklist markers, image upload and Save, with arrows to access bold, italic, heading, strikethrough, underline, highlight, quote, inline code and Preview. Formatting wraps selected text in lightweight markers; Preview and saved/linked notes render the styling safely. HTML in note text is escaped. Enter continues bullets/checklists; Enter on an empty list item exits the list. Shift+Enter inserts a plain newline. On keyboard resize, the note dialog uses the available viewport and hides secondary controls while preserving the toolbar and Save. This affects note creation/editing only.
+
+Up to six PNG/JPEG/WebP images per note are resized/compressed locally, appear in the reader and linked mission notes, and are included in saved notes, drafts and backups. Remove image is available in the editor. Storage-full failures retain the editor/draft rather than reporting a successful save. Images stay in the source note when transferring text/checklists to a mission.
+
+Pinned notes appear above All notes only while it is collapsed; opening All notes hides that separate pinned strip. Resistance notch 1 is Sure. All reminder timing/delivery modes accept up to 20 pre-reminders, including per-reminder Alarm toggles.
+
+Validation: 364 tests pass. Browser checks cover list continuation, formatting, safe rendering, image save/read, pinned visibility in both states, 20 reminders, Sure label, and simulated keyboard resize with the toolbar Save remaining inside the viewport. Android build and package asset parity pass. Physical keyboard/IME behavior still needs testing on the phone.
+
 # Deck notebook — 1.22.0-qol2
 
 Branch: `QOL_V2`. No new branch, watch build or bridge build.
