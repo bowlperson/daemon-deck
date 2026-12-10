@@ -31,7 +31,15 @@ public class MainActivity extends Activity {
         web.setOnApplyWindowInsetsListener((view, insets) -> {
             if (android.os.Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-                int top=bars.top,left=bars.left,right=bars.right;android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){top=Math.max(top,cutout.getSafeInsetTop());left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}int bottom=Math.max(bars.bottom,insets.getInsets(android.view.WindowInsets.Type.ime()).bottom);view.setPadding(left,top,right,bottom);
+                int top=bars.top,left=bars.left,right=bars.right;android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){top=Math.max(top,cutout.getSafeInsetTop());left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}// IME geometry is sent to the web layer; do not also add IME padding.
+                // adjustResize plus that padding used to shrink the editor twice.
+                view.setPadding(left,top,right,bars.bottom);
+                boolean imeVisible=insets.isVisible(android.view.WindowInsets.Type.ime());
+                int windowHeight=getWindowManager().getCurrentWindowMetrics().getBounds().height();
+                int imeBottom=insets.getInsets(android.view.WindowInsets.Type.ime()).bottom;
+                float density=getResources().getDisplayMetrics().density;
+                final String keyboardEvent="window.dispatchEvent(new CustomEvent('daemon-keyboard',{detail:{visible:"+imeVisible+",available:"+Math.max(100,Math.round((windowHeight-top-(imeVisible?imeBottom:bars.bottom))/density))+"}}));";
+                web.post(()->web.evaluateJavascript(keyboardEvent,null));
             } else {
                 int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();top=cutout.getSafeInsetTop();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,insets.getSystemWindowInsetBottom());
             }

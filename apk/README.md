@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.1 QOL V2
+# Latest Android build / v1.23.2 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.2-qol2.apk)
+
+Keyboard update: editing dialogs dock at the safe top-right while typing. Focused fields can scroll above the keyboard. The notes toolbar is a separate full-width strip above the keyboard rather than inside the note box. Removed the redundant original-color picker from notes. Native IME padding no longer duplicates keyboard resizing. [Details and checks](../docs/KEYBOARD.md).
+
+Install over the current phone app. No watch/bridge update or new permissions. Physical keyboard/IME testing remains pending.
+
+# Previous Android build / v1.23.1 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.1-qol2.apk)
 

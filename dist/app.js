@@ -1,3 +1,4 @@
+import {installKeyboardLayout} from './keyboard-layout.js';
 import {notesSection,bindNotes,linkedNotesHtml} from './notes-ui.js';
 import {streamlineCreator,installQuickHelp} from './creator-ui.js';
 import {watchSnapshot} from './watch.js';
@@ -502,3 +503,5 @@ window.addEventListener('focus',refreshWatchState);document.addEventListener('vi
 if(native&&window.DaemonNative.commitWatchState&&nativeRevision===0&&!loadError)persist();
 
 installQuickHelp();
+
+installKeyboardLayout();

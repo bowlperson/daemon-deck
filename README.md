@@ -2,11 +2,13 @@
 
 **Optional Bip 6 watch face:** [Pip-Boy English download and installation](watch/watchfaces/pipboy-bip6-english/README.md).
 
-Branch: `QOL_V2` · phone **1.23.1-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
+Branch: `QOL_V2` · phone **1.23.2-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](apk/daemon-deck-v1.23.1-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](apk/daemon-deck-v1.23.2-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**QOL V2 / 1.23.1:** Config → Organization XP lets you choose an existing Skill under Operating System to earn +5 XP per completed quest. Enabled by default once a Skill is selected; nothing is created automatically.
+**QOL V2 / 1.23.2:** Keyboard-aware dialogs dock at the top-right while typing, with scroll space for obscured fields. Notes use a separate full-width toolbar above the keyboard and omit the redundant original-color picker. [Behavior and validation](docs/KEYBOARD.md).
+
+**Earlier QOL V2:** Config → Organization XP lets you choose an existing Skill under Operating System to earn +5 XP per completed quest. Enabled by default once a Skill is selected; nothing is created automatically.
 
 **Earlier QOL V2:** Notes gain a keyboard-aware formatting toolbar, image attachments, automatic bullet/checklist continuation and formatting preview. Pinned cards appear once when All notes is expanded. Missions now support 20 pre-reminders; Resistance level 1 reads Sure.
 
