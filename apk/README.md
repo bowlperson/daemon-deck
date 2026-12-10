@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.2 QOL V2
+# Latest Android build / v1.23.3 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.3-qol2.apk)
+
+Editing dialogs stay horizontally centered and shift upward only enough to fit above the keyboard, retaining side margins and rounded corners. Notes expand within the available space with a small margin; the separate toolbar remains above the keyboard. Closing the keyboard restores the usual layout.
+
+Layout checks and signed Android build pass. Actual phone keyboard behavior still needs testing. Install over the current phone app.
+
+# Previous Android build / v1.23.2 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.2-qol2.apk)
 
