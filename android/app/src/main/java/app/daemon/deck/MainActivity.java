@@ -14,6 +14,7 @@ import java.io.*;
 public class MainActivity extends Activity {
     private static final String ORIGIN = "https://appassets.androidplatform.net";
     private WebView web;
+    private android.widget.FrameLayout editorRoot;
     private volatile String pendingNotificationRoute="";
     private ValueCallback<Uri[]> fileCallback;
     private String pendingBackup;
@@ -22,14 +23,15 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         pendingNotificationRoute=getIntent().getStringExtra("route")==null?"":getIntent().getStringExtra("route");
-        getWindow().setStatusBarColor(Color.rgb(18,23,20));
+        setAppSurfaceColor(0xff080e17);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        if(android.os.Build.VERSION.SDK_INT>=29)getWindow().setNavigationBarContrastEnforced(false);
+        if(android.os.Build.VERSION.SDK_INT>=29){getWindow().setNavigationBarContrastEnforced(false);getWindow().setStatusBarContrastEnforced(false);}
         if(android.os.Build.VERSION.SDK_INT>=28){android.view.WindowManager.LayoutParams attrs=getWindow().getAttributes();attrs.layoutInDisplayCutoutMode=android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(attrs);}
         web = new WebView(this);
         // Resize one native container for IME insets. The WebView's bottom is then
         // the actual keyboard edge; JavaScript never converts screen pixels to CSS pixels.
-        final android.widget.FrameLayout editorRoot=new android.widget.FrameLayout(this);
+        editorRoot=new android.widget.FrameLayout(this);
+        editorRoot.setBackgroundColor(0xff080e17);
         editorRoot.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));
         if(android.os.Build.VERSION.SDK_INT>=30){
             getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
@@ -41,7 +43,7 @@ public class MainActivity extends Activity {
             // Older systems retain normal adjustResize and browser viewport detection.
             editorRoot.setOnApplyWindowInsetsListener((view,insets)->{int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();top=cutout.getSafeInsetTop();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,0);return insets;});
         }
-        web.setBackgroundColor(Color.rgb(18,23,20));
+        web.setBackgroundColor(0xff080e17);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
@@ -78,6 +80,13 @@ public class MainActivity extends Activity {
         setContentView(editorRoot);editorRoot.requestApplyInsets();hideSystemBars();
         web.loadUrl(ORIGIN+"/assets/index.html");
     }
+    private void setAppSurfaceColor(int color){
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(color));
+        getWindow().getDecorView().setBackgroundColor(color);
+        getWindow().setStatusBarColor(color);
+        if(editorRoot!=null)editorRoot.setBackgroundColor(color);
+        if(web!=null)web.setBackgroundColor(color);
+    }
     private Boolean lastImeVisible=null;
     private void applyEditorInsets(android.view.View root,android.view.WindowInsets insets){
         if(android.os.Build.VERSION.SDK_INT<30)return;
@@ -95,6 +104,11 @@ public class MainActivity extends Activity {
     @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();hideSystemBars();if(web!=null)web.evaluateJavascript("window.daemonRefreshPermissions && window.daemonRefreshPermissions(); window.daemonDungeonResume && window.daemonDungeonResume(); window.daemonResumeQol && window.daemonResumeQol(); window.daemonEngagementResume && window.daemonEngagementResume()",null);}
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(web!=null)web.evaluateJavascript("window.daemonRefreshPermissions && window.daemonRefreshPermissions()",null);}
     public class BackupBridge {
+        @JavascriptInterface public void setAppBackgroundColor(String value){
+            if(value==null||!value.matches("#[0-9a-fA-F]{6}"))return;
+            final int color=Color.parseColor(value);runOnUiThread(()->setAppSurfaceColor(color));
+        }
+
         @JavascriptInterface public long getWatchRevision(){return WatchStore.revision(MainActivity.this);}
         @JavascriptInterface public String loadWatchState(){return WatchStore.load(MainActivity.this);}
         @JavascriptInterface public long commitWatchState(long revision,String state){return WatchStore.save(MainActivity.this,revision,state,null,null);}

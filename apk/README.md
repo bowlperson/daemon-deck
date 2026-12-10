@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.4 QOL V2
+# Latest Android build / v1.23.5 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.5-qol2.apk)
+
+Fixed the grey top strip introduced by the native keyboard container. The safe-area padding now uses the app's background color, including theme changes, rather than exposing Android's default grey window. Camera-safe spacing, confirmed note placement and keyboard toolbar geometry are retained. Status-bar contrast enforcement is disabled alongside navigation-bar contrast to avoid an extra system scrim.
+
+Signed Android build, theme-to-native bridge checks and keyboard-layout regression checks pass. Physical Android confirmation remains pending. Install over the current phone app.
+
+# Previous Android build / v1.23.4 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.4-qol2.apk)
 

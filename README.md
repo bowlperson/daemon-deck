@@ -2,11 +2,13 @@
 
 **Optional Bip 6 watch face:** [Pip-Boy English download and installation](watch/watchfaces/pipboy-bip6-english/README.md).
 
-Branch: `QOL_V2` · phone **1.23.4-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
+Branch: `QOL_V2` · phone **1.23.5-qol2** · Bip 6 **0.2.1** · bridge **2026.11.1-daemon0.2.0**
 
-[Phone APK](apk/daemon-deck-v1.23.4-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
+[Phone APK](apk/daemon-deck-v1.23.5-qol2.apk) · [Bip 6 watch app](watch/downloads/daemon-deck-bip6-v0.2.1.zab) · [Gadgetbridge Daemon APK](watch/downloads/gadgetbridge-daemon-2026.11.1-v0.2.0.apk)
 
-**QOL V2 / 1.23.4:** Android now resizes one native container to the keyboard edge, removing mismatched window/CSS calculations. Notes use a more balanced height and the toolbar sits flush above the keyboard.
+**QOL V2 / 1.23.5:** Fixed the grey native safe-area strip: the container/window background now follows the app theme. The confirmed note and keyboard layout is retained.
+
+**Earlier QOL V2:** Android now resizes one native container to the keyboard edge, removing mismatched window/CSS calculations. Notes use a more balanced height and the toolbar sits flush above the keyboard.
 
 **Earlier QOL V2:** Keyboard-aware dialogs stay horizontally centered and move upward only as needed, with comfortable margins and scroll space for obscured fields. Notes use a separate full-width toolbar above the keyboard and omit the redundant original-color picker. [Behavior and validation](docs/KEYBOARD.md).
 

@@ -1,3 +1,9 @@
+# Native background correction — 1.23.5-qol2
+
+The user confirmed the 1.23.4 note position and toolbar spacing but reported a grey strip at the top. The FrameLayout introduced to own keyboard insets had a transparent background. Its top cutout-safe padding exposed the Android window's default grey surface. The new container/window/decor background uses the app's background color, synchronized through a validated six-digit hex bridge method on appearance changes. The WebView background and status-bar color match; native startup has a dark fallback. Status-bar contrast enforcement is disabled so it cannot add its own grey scrim.
+
+No inset calculations, note sizing, toolbar placement or safe padding were changed. The color change retains camera-safe space and the layout the user confirmed. Validation includes signed Android compilation, bundled-asset parity, browser checks for theme-to-native color updates, and the same 550/400/300px keyboard regression checks. Physical Android confirmation is pending.
+
 # Keyboard correction — 1.23.4-qol2
 
 The reported screenshot showed a gap despite synthetic coordinate checks. Previous code mixed full-window physical measurements, cutout subtraction and WebView CSS dimensions; the same source of truth was not used for sizing and docking.
