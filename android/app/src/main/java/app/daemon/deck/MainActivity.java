@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         if(android.os.Build.VERSION.SDK_INT>=29){getWindow().setNavigationBarContrastEnforced(false);getWindow().setStatusBarContrastEnforced(false);}
         if(android.os.Build.VERSION.SDK_INT>=28){android.view.WindowManager.LayoutParams attrs=getWindow().getAttributes();attrs.layoutInDisplayCutoutMode=android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(attrs);}
+        if(android.os.Build.VERSION.SDK_INT>=30)getWindow().setDecorFitsSystemWindows(false);
         web = new WebView(this);
         // Resize one native container for IME insets. The WebView's bottom is then
         // the actual keyboard edge; JavaScript never converts screen pixels to CSS pixels.
@@ -41,7 +42,7 @@ public class MainActivity extends Activity {
             });
         }else{
             // Older systems retain normal adjustResize and browser viewport detection.
-            editorRoot.setOnApplyWindowInsetsListener((view,insets)->{int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();top=cutout.getSafeInsetTop();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,0);return insets;});
+            editorRoot.setOnApplyWindowInsetsListener((view,insets)->{int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,0);return insets;});
         }
         web.setBackgroundColor(0xff080e17);
         web.getSettings().setJavaScriptEnabled(true);
@@ -91,8 +92,10 @@ public class MainActivity extends Activity {
     private void applyEditorInsets(android.view.View root,android.view.WindowInsets insets){
         if(android.os.Build.VERSION.SDK_INT<30)return;
         android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());
-        int top=bars.top,left=bars.left,right=bars.right;
-        android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){top=Math.max(top,cutout.getSafeInsetTop());left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}
+        // The app hides status bars and its header leaves a center camera gap.
+        // Do not reserve the full cutout/status-bar row above the web content.
+        int top=0,left=bars.left,right=bars.right;
+        android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}
         boolean visible=insets.isVisible(android.view.WindowInsets.Type.ime());
         int bottom=Math.max(bars.bottom,insets.getInsets(android.view.WindowInsets.Type.ime()).bottom);
         if(root.getPaddingLeft()!=left||root.getPaddingTop()!=top||root.getPaddingRight()!=right||root.getPaddingBottom()!=bottom)root.setPadding(left,top,right,bottom);

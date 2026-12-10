@@ -1,3 +1,9 @@
+# Hidden status-bar space — 1.23.6-qol2
+
+The user confirmed the grey fill was gone but the unused row remained. That row was native top padding, explicitly taking the display cutout's full height. It was not required for keyboard handling. Native top padding is now zero in immersive mode, and Android 11+ explicitly uses edge-to-edge decor. The existing web header has separate left/right content and an empty center column for the user's Pixel camera. Landscape side-cutout protection is retained. Transient system bars can overlay content until they hide again.
+
+The inset container continues handling bottom IME padding exactly as in 1.23.4–1.23.5. No keyboard sizing, note dimensions or toolbar positioning logic changed. Build/syntax checks, header-at-viewport-top with clock right of the camera, and the existing keyboard viewport regressions pass. Physical Android confirmation remains pending.
+
 # Native background correction — 1.23.5-qol2
 
 The user confirmed the 1.23.4 note position and toolbar spacing but reported a grey strip at the top. The FrameLayout introduced to own keyboard insets had a transparent background. Its top cutout-safe padding exposed the Android window's default grey surface. The new container/window/decor background uses the app's background color, synchronized through a validated six-digit hex bridge method on appearance changes. The WebView background and status-bar color match; native startup has a dark fallback. Status-bar contrast enforcement is disabled so it cannot add its own grey scrim.

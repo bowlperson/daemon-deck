@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.5 QOL V2
+# Latest Android build / v1.23.6 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.6-qol2.apk)
+
+Removes the unused native top cutout/status-bar padding instead of recoloring it. With the system bars hidden, the app header uses that space and keeps its existing empty center column for the Pixel camera. Side cutout padding, keyboard container sizing and toolbar docking are unchanged. Explicit edge-to-edge decor prevents the framework reserving another status-bar row.
+
+Signed Android build, header-position checks and keyboard viewport regression checks pass. Actual phone confirmation remains pending. Install over the current phone app.
+
+# Previous Android build / v1.23.5 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.5-qol2.apk)
 
