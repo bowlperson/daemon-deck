@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.0 QOL V2
+# Latest Android build / v1.23.1 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.1-qol2.apk)
+
+Config → Organization XP: choose an existing Skill beneath Operating System. Every completed Main/Side Quest gives it +5 XP, in addition to any normal assigned XP. Enabled by default; choose a Skill to activate. No Attribute or Skill is created automatically. Supports regular, repeatable, watch and late/catch-up completions through the shared completion engine. Disabled/deleted/ineligible selections give no bonus. Backups retain the setting. No parent/character XP is added by this bonus.
+
+368 tests, settings browser checks and signed Android build pass. Install over the current phone app; watch and bridge need no update. Physical Android testing remains pending.
+
+# Previous Android build / v1.23.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.0-qol2.apk)
 
