@@ -25,4 +25,5 @@ export function saveNote(s,input,now=new Date()){
  validateNotes({notes:[note]});if(old)s.notes=s.notes.map(n=>n.id===old.id?note:n);else s.notes.push(note);return note;
 }
 export function linkNoteToMission(s,noteId,missionId,linked=true){if(!s.notes.some(n=>n.id===noteId))throw Error('Note not found.');const m=s.missions.find(m=>m.id===missionId);if(!m)throw Error('Mission not found.');const ids=new Set(m.noteIds||[]);if(linked)ids.add(noteId);else ids.delete(noteId);m.noteIds=[...ids];}
-export function deleteNote(s,id){s.notes=s.notes.filter(n=>n.id!==id);for(const m of s.missions)m.noteIds=(m.noteIds||[]).filter(n=>n!==id);}
+export function deleteNotes(s,ids){const removed=new Set(ids);s.notes=s.notes.filter(n=>!removed.has(n.id));for(const m of s.missions)m.noteIds=(m.noteIds||[]).filter(id=>!removed.has(id));}
+export function deleteNote(s,id){deleteNotes(s,[id]);}

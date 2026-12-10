@@ -1,4 +1,14 @@
-# Latest Android build / v1.23.6 QOL V2
+# Latest Android build / v1.24.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.24.0-qol2.apk)
+
+Removed the extra reader Edit note button; Edit remains in the three-dot menu. Long-press a note card to select notes. One selection offers Edit/Delete/Select all; multiple selections omit Edit. Every deletion requires confirmation. Select all includes all stored notes, and deleting linked notes removes their links without deleting mission private text.
+
+Note and mission editor dimensions are frozen at their resting size while the keyboard is open. The editor pans upward, tracks the caret and can be swiped/scrolled to recover off-screen content. Its normal bottom sits 6px above the keyboard (or 6px above the separate 50px notes toolbar). Focusing a top field can temporarily bring more of the editor down to keep that field readable. Content scrolls internally where possible; at its edge, swiping pans the full dialog. Closing the keyboard restores normal layout.
+
+369 automated tests, browser selection/deletion and full-size/panning checks, plus signed Android build pass. Actual Android touch/IME behavior still needs phone verification. Install over the current phone app.
+
+# Previous Android build / v1.23.6 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.6-qol2.apk)
 

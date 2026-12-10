@@ -1,3 +1,17 @@
+# Full-size editor panning — 1.24.0-qol2
+
+Supersedes earlier height-clamping behavior below. Notes and mission creators keep the same pixel height and width they had before the keyboard appeared. There is no textarea height cap. A viewport-resize fallback handles the race where Android reports keyboard visibility after the WebView has already resized, preserving the resting dimensions in either event order.
+
+The full dialog docks with a 6px gap above the keyboard, or above the separate 50px notes toolbar. A textarea caret mirror uses the actual font, wrapping width and scroll offset to keep the insertion point visible by panning the unchanged dialog. Input controls are brought into view similarly. When the caret/title cannot be visible together with the dialog bottom, the focused control takes priority; some of the dialog can extend behind/off screen, as requested.
+
+Native internal scrolling is preserved where it can scroll. A wheel/touch gesture at an internal scroll boundary pans the whole dialog to reveal its off-screen header or footer. Input/focus changes resume automatic caret visibility. Closing the keyboard removes the frozen sizes/pan offsets. Other dialogs retain their ordinary adaptive layout.
+
+Notes cards now support long-press/context-menu selection with visible checkmarks. Single selection offers Edit; multiple selection removes Edit. Select all covers every saved note, even if a search filter was active, and opens All notes. Deletion always asks confirmation and uses one bulk state mutation, unlinking removed notes without touching mission private text. Cancel leaves notes untouched. The extra Edit note button in the reader footer is removed; the reader three-dot menu retains Edit.
+
+Validation: 369 automated tests including bulk deletion/link preservation; browser checks for long-press, single/multiple actions, select all, canceled/confirmed deletion, menu editing, unchanged note/textarea/mission dimensions, panning recovery and zero-gap keyboard toolbar docking. Updated scripts/qa-ime-layout.mjs covers these flows. Android compilation and bundled-asset equality pass; physical Android gesture/IME verification remains pending.
+
+# Previous behavior (superseded)
+
 # Hidden status-bar space — 1.23.6-qol2
 
 The user confirmed the grey fill was gone but the unused row remained. That row was native top padding, explicitly taking the display cutout's full height. It was not required for keyboard handling. Native top padding is now zero in immersive mode, and Android 11+ explicitly uses edge-to-edge decor. The existing web header has separate left/right content and an empty center column for the user's Pixel camera. Landscape side-cutout protection is retained. Transient system bars can overlay content until they hide again.
