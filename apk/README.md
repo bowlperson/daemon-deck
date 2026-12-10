@@ -1,4 +1,12 @@
-# Latest Android build / v1.23.3 QOL V2
+# Latest Android build / v1.23.4 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.4-qol2.apk)
+
+Corrects the keyboard gap by resizing a single native container to the IME edge; the toolbar uses that actual viewport boundary. Notes no longer fill nearly all the remaining space and retain a larger upper margin when space permits. System-bar/camera safe areas remain protected.
+
+Signed Android build and browser viewport checks pass. Physical Android/GrapheneOS keyboard testing remains pending. Install over the current phone app.
+
+# Previous Android build / v1.23.3 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.23.3-qol2.apk)
 

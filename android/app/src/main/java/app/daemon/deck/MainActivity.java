@@ -27,24 +27,20 @@ public class MainActivity extends Activity {
         if(android.os.Build.VERSION.SDK_INT>=29)getWindow().setNavigationBarContrastEnforced(false);
         if(android.os.Build.VERSION.SDK_INT>=28){android.view.WindowManager.LayoutParams attrs=getWindow().getAttributes();attrs.layoutInDisplayCutoutMode=android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;getWindow().setAttributes(attrs);}
         web = new WebView(this);
-        // Keep cutouts safe and resize for the keyboard while system navigation is hidden.
-        web.setOnApplyWindowInsetsListener((view, insets) -> {
-            if (android.os.Build.VERSION.SDK_INT >= 30) {
-                android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-                int top=bars.top,left=bars.left,right=bars.right;android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){top=Math.max(top,cutout.getSafeInsetTop());left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}// IME geometry is sent to the web layer; do not also add IME padding.
-                // adjustResize plus that padding used to shrink the editor twice.
-                view.setPadding(left,top,right,bars.bottom);
-                boolean imeVisible=insets.isVisible(android.view.WindowInsets.Type.ime());
-                int windowHeight=getWindowManager().getCurrentWindowMetrics().getBounds().height();
-                int imeBottom=insets.getInsets(android.view.WindowInsets.Type.ime()).bottom;
-                float density=getResources().getDisplayMetrics().density;
-                final String keyboardEvent="window.dispatchEvent(new CustomEvent('daemon-keyboard',{detail:{visible:"+imeVisible+",available:"+Math.max(100,Math.round((windowHeight-top-(imeVisible?imeBottom:bars.bottom))/density))+"}}));";
-                web.post(()->web.evaluateJavascript(keyboardEvent,null));
-            } else {
-                int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();top=cutout.getSafeInsetTop();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,insets.getSystemWindowInsetBottom());
-            }
-            return insets;
-        });
+        // Resize one native container for IME insets. The WebView's bottom is then
+        // the actual keyboard edge; JavaScript never converts screen pixels to CSS pixels.
+        final android.widget.FrameLayout editorRoot=new android.widget.FrameLayout(this);
+        editorRoot.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));
+        if(android.os.Build.VERSION.SDK_INT>=30){
+            getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+            editorRoot.setOnApplyWindowInsetsListener((view,insets)->{applyEditorInsets(view,insets);return android.view.WindowInsets.CONSUMED;});
+            editorRoot.setWindowInsetsAnimationCallback(new android.view.WindowInsetsAnimation.Callback(android.view.WindowInsetsAnimation.Callback.DISPATCH_MODE_STOP){
+                @Override public android.view.WindowInsets onProgress(android.view.WindowInsets insets,java.util.List<android.view.WindowInsetsAnimation> animations){applyEditorInsets(editorRoot,insets);return android.view.WindowInsets.CONSUMED;}
+            });
+        }else{
+            // Older systems retain normal adjustResize and browser viewport detection.
+            editorRoot.setOnApplyWindowInsetsListener((view,insets)->{int top=0,left=0,right=0;if(android.os.Build.VERSION.SDK_INT>=28&&insets.getDisplayCutout()!=null){android.view.DisplayCutout cutout=insets.getDisplayCutout();top=cutout.getSafeInsetTop();left=cutout.getSafeInsetLeft();right=cutout.getSafeInsetRight();}view.setPadding(left,top,right,0);return insets;});
+        }
         web.setBackgroundColor(Color.rgb(18,23,20));
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
@@ -79,8 +75,19 @@ public class MainActivity extends Activity {
                 new AlertDialog.Builder(MainActivity.this).setMessage(message).setPositiveButton("Continue",(d,w)->result.confirm()).setNegativeButton("Cancel",(d,w)->result.cancel()).setOnCancelListener(d->result.cancel()).show();return true;
             }
         });
-        setContentView(web);hideSystemBars();
+        setContentView(editorRoot);editorRoot.requestApplyInsets();hideSystemBars();
         web.loadUrl(ORIGIN+"/assets/index.html");
+    }
+    private Boolean lastImeVisible=null;
+    private void applyEditorInsets(android.view.View root,android.view.WindowInsets insets){
+        if(android.os.Build.VERSION.SDK_INT<30)return;
+        android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());
+        int top=bars.top,left=bars.left,right=bars.right;
+        android.view.DisplayCutout cutout=insets.getDisplayCutout();if(cutout!=null){top=Math.max(top,cutout.getSafeInsetTop());left=Math.max(left,cutout.getSafeInsetLeft());right=Math.max(right,cutout.getSafeInsetRight());}
+        boolean visible=insets.isVisible(android.view.WindowInsets.Type.ime());
+        int bottom=Math.max(bars.bottom,insets.getInsets(android.view.WindowInsets.Type.ime()).bottom);
+        if(root.getPaddingLeft()!=left||root.getPaddingTop()!=top||root.getPaddingRight()!=right||root.getPaddingBottom()!=bottom)root.setPadding(left,top,right,bottom);
+        if(lastImeVisible==null||lastImeVisible!=visible){lastImeVisible=visible;final String event="window.dispatchEvent(new CustomEvent('daemon-keyboard',{detail:{visible:"+visible+",resized:true}}));";web.post(()->web.evaluateJavascript(event,null));}
     }
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);pendingNotificationRoute=intent.getStringExtra("route")==null?"":intent.getStringExtra("route");if(web!=null)web.evaluateJavascript("window.daemonHandleNotification && window.daemonHandleNotification()",null);}
     private WebResourceResponse denied() { return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",null,new ByteArrayInputStream(new byte[0])); }

@@ -1,3 +1,15 @@
+# Keyboard correction — 1.23.4-qol2
+
+The reported screenshot showed a gap despite synthetic coordinate checks. Previous code mixed full-window physical measurements, cutout subtraction and WebView CSS dimensions; the same source of truth was not used for sizing and docking.
+
+Android 11+ now uses a FrameLayout around WebView with ADJUST_NOTHING. The container alone applies system-bar/cutout and IME padding, making the WebView end at the real keyboard edge. Those insets are consumed to prevent a second application by descendants. WindowInsetsAnimation progress updates that container during keyboard movement. JavaScript receives visibility, rather than guessed CSS geometry, and uses its actual viewport size. Older systems retain adjustResize and viewport detection.
+
+Notes target 78% of the writing space above the toolbar, capped at their resting height, rather than filling nearly all of it. The centered editor keeps its resting vertical position if possible and otherwise moves only enough to fit. Very short keyboard viewports necessarily use smaller margins and scrollable content. The separate toolbar remains at the actual viewport bottom. Cutout-safe margins remain native.
+
+Regression: scripts/qa-ime-layout.mjs checks 550/400/300px resized viewports, toolbar edge equality with zero gap, no editor/toolbar overlap, comfortable top space at 550px, checklist editing and centered restoration. Run against a local dist server with PLAYWRIGHT_MODULE/CHROMIUM_PATH overrides as needed. Signed Android compilation and APK parity pass. Physical keyboard testing is still pending; browser resize checks cannot certify an OEM keyboard implementation.
+
+# Previous design notes
+
 # Keyboard layout — 1.23.3-qol2
 
 Editing dialogs stay horizontally centered while the software keyboard is open, preserving native cutout padding, side margins and rounded corners. A dialog keeps its original vertical position when it fits; otherwise it moves up just enough to stay inside the usable area with a 12px margin. Notes leave room below the editor for a separate full-width toolbar positioned at the keyboard boundary. Closing the keyboard restores normal centered dialogs. Hardware-keyboard use is not treated as an on-screen keyboard; the note editor's Formatting button can expose its toolbar manually.
