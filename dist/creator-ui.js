@@ -8,7 +8,7 @@ function fold(nodes,label,open=false){
 export function streamlineCreator(form){
  const tabs=[...form.querySelectorAll('[data-creator-tab]')];form.querySelector('.creator-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=tabs.indexOf(e.target);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click();tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});});
  const panel=id=>form.querySelector(`[data-creator-panel="${id}"]`);
- for(const [name,label] of [['description','Description'],['notes','Private notes']]){
+ for(const [name,label] of [['notes','Private notes']]){
   const field=form.querySelector(`[name="${name}"]`)?.closest('.field');if(field)fold([field],label);
  }
  const steps=form.querySelector('[name=steps]')?.closest('.field');
@@ -17,11 +17,13 @@ export function streamlineCreator(form){
  if(count&&mode&&timeline){const countField=count.closest('.field'),modeField=mode.closest('.field');const box=document.createElement('div');box.className='reminder-options';timeline.before(box);box.append(countField,modeField,timeline);const d=fold([box],'Reminders');const update=()=>d.querySelector('summary').textContent=`Reminders · ${count.value}`;count.addEventListener('change',update);update();}
  const alert=schedule?.querySelector('[data-mission-alerts]');if(alert)fold([alert],'Delivery & sounds');
  const repeat=form.querySelector('[data-repeat-details]');if(repeat){const inner=document.createElement('div');inner.replaceChildren(...repeat.childNodes);repeat.append(inner);fold([inner],'Repeat options');}
- const ratings=form.querySelector('#rating-fields');if(ratings)fold([ratings],'Effort & XP tuning');
+ const description=form.querySelector('[name=description]')?.closest('.field');if(description){const frame=document.createElement('section');frame.className='creator-fixed creator-fold';description.before(frame);frame.append(description);}
+ const ratings=form.querySelector('#rating-fields'); // Effort stays visible whenever XP is enabled.
+
  for(const group of form.querySelectorAll('.xp-attribute-group')){
   const children=group.querySelector('.xp-skill-list');if(children&&children.children.length)fold([children],`Skills · ${children.children.length}`,!!children.querySelector('input:checked'));
  }
- const assignment=form.querySelector('.xp-assignment');if(assignment)fold([assignment],'Attributes & Skills',!!assignment.querySelector('input:checked'));
+ const assignment=form.querySelector('.xp-assignment');if(assignment){const group=fold([assignment],'Attributes & Skills',!!assignment.querySelector('input:checked'));const payout=form.querySelector('.xp-preview');if(payout)payout.before(group);}
  const tags=panel('customize')?.querySelector('.tag-picker');if(tags)fold([tags],'Tags');
  const visual=panel('customize')?.querySelector('.icon-library');if(visual)visual.open=false;
  const upload=panel('customize')?.querySelector('input[type=file]')?.closest('label');if(upload)fold([upload],'Upload an image');

@@ -1,4 +1,12 @@
-# Latest Android build / v1.21.0 QOL V2
+# Latest Android build / v1.22.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.22.0-qol2.apk)
+
+Deck notebook with colors, pins, search, checklists, note information/copy, draft recovery, transfer to new missions and live links to existing missions. Creator Description and XP tuning are always visible. Attributes & Skills now sit above payout without tag badges. [Details and validation](../docs/NOTES.md).
+
+Install over the existing phone app. No watch or bridge update is needed. No new permissions.
+
+# Previous Android build / v1.21.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.21.0-qol2.apk)
 
