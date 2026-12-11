@@ -1,3 +1,15 @@
+# Bip 6 companion 0.3.0 — Notes and swipe priority
+
+Install [phone 1.25.0](../apk/daemon-deck-v1.25.0-qol2.apk) first, then [watch 0.3.0](downloads/daemon-deck-bip6-v0.3.0.zab). Keep the existing Gadgetbridge Daemon bridge 0.2.0. No re-pairing or new permissions. Upload any pending offline completions before updating; update in place without uninstalling to preserve local storage.
+
+Today, All and Notes are adjacent tabs. Notes has four fixed-height title rows per page; long titles end in ellipses and never expand a row. Tapping loads readable note text, with cached detail available offline. Images remain on the phone, and exceptionally long detail stops at the existing 32,768-character limit. Empty titles use Untitled note. Notes are included under the existing optional watch-sharing switch and signature-protected provider. Disable sharing then open the watch app to clear cached data.
+
+Touch movement over 12px or a recognized gesture invalidates pending taps. A 300ms tap deferral lets the gesture handler take priority; redraws invalidate stale taps too. Swipe left/right to page notes or missions. No new bridge operations were added: the existing list/detail operations carry notes mode. Source: [watch project ZIP](downloads/daemon-deck-bip6-v0.3.0-source.zip).
+
+Phone-side completed-watch history is replayed as a cosmetic uploaded-mission reward summary on next open. XP/money are already saved. Dismissed summaries are acknowledged in history and do not pay rewards again. [Details and validation](../docs/WATCH-QOL.md).
+
+# Earlier releases and setup
+
 # Bip 6 companion — missions, Info and completion uploads
 
 Branch: `Watch-Companion`. Phone **1.20.0-watch**, watch **0.2.1**, bridge **2026.11.1-daemon0.2.0**. Targets Bip 6 source **10158337**, the reported firmware **4.6.0.3**, and GrapheneOS / Android 17.

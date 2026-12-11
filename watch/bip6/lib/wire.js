@@ -23,8 +23,8 @@ export function fromUtf8(bytes) {
   return decodeURIComponent(escaped);
 }
 export function validPage(p) {
-  return p&&p.v===1&&p.op==='list'&&Number.isInteger(p.seq)&&['today','all'].includes(p.mode)&&
+  return p&&p.v===1&&p.op==='list'&&Number.isInteger(p.seq)&&['today','all','notes'].includes(p.mode)&&
     Number.isInteger(p.page)&&p.page>=0&&Number.isInteger(p.total)&&p.total>=0&&
-    Number.isFinite(p.updatedAt)&&Array.isArray(p.rows)&&p.rows.length<=3&&p.rows.every(r=>
+    Number.isFinite(p.updatedAt)&&Array.isArray(p.rows)&&p.rows.length<=(p.mode==='notes'?4:3)&&p.rows.every(r=>
       r&&typeof r.id==='string'&&typeof r.title==='string'&&r.title.length<=241&&typeof r.dueLabel==='string'&&typeof r.overdue==='boolean');
 }

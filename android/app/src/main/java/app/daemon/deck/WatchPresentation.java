@@ -15,6 +15,12 @@ public final class WatchPresentation {
   }
   out.put("rows",rows).put("total",filtered.length()).put("updatedAt",data.getLong("updatedAt")).put("caps",new JSONArray(Arrays.asList("complete","detail","icon")));
  }
+ public static void notes(String stateJson,JSONObject r,JSONObject out) throws Exception {
+  int page=r.getInt("page");if(page<0||page>3334)throw new IllegalArgumentException();JSONObject state=new JSONObject(stateJson);JSONArray all=state.optJSONArray("notes"),rows=new JSONArray();if(all==null)all=new JSONArray();
+  for(int i=page*4;i<Math.min(all.length(),page*4+4);i++){JSONObject n=all.getJSONObject(i);rows.put(new JSONObject().put("id",n.getString("id")).put("title",shorten(n.optString("title","Untitled note"),28)).put("dueLabel","").put("overdue",false));}
+  out.put("rows",rows).put("total",all.length()).put("updatedAt",System.currentTimeMillis());
+ }
+ public static String noteDetails(String stateJson,String id) throws Exception {JSONArray notes=new JSONObject(stateJson).optJSONArray("notes");if(notes!=null)for(int i=0;i<notes.length();i++){JSONObject n=notes.getJSONObject(i);if(id.equals(n.optString("id")))return n.optString("title")+"\n\n"+n.optString("body")+(n.optJSONArray("images")!=null&&n.getJSONArray("images").length()>0?"\n\n[Images available on phone]":"");}return "Note removed from phone.";}
  public static String details(String stateJson,String snapshotJson,String id) throws Exception {
   JSONObject state=new JSONObject(stateJson);JSONArray missions=state.getJSONArray("missions");JSONObject m=null;
   for(int i=0;i<missions.length();i++)if(id.equals(missions.getJSONObject(i).getString("id"))){m=missions.getJSONObject(i);break;}

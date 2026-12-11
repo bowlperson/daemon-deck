@@ -1,5 +1,11 @@
 // Small, consistent 24px line symbols for daily routines and Eurodollars.
 export const qolIcons=[
+ ['chore-trash-can','Trash can / rubbish bin','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'],
+ ['chore-trash-bag','Trash bag / garbage bag','<path d="m9 3 3 2 3-2-1 5c3 3 6 6 6 10 0 3-16 3-16 0 0-4 3-7 6-10Zm1 5h4m-5 5-2 4"/>'],
+ ['chore-broom','Broom / sweep','<path d="m15 3-5 11m-3-2 7 3-2 6H3l1-4Zm0 5-1 4m4-5-1 5"/>'],
+ ['chore-mop','Mop / floor cleaning','<path d="M13 3 9 16m-4 0h10m-9 0-3 5m6-5-1 5m4-5 1 5m1-5 4 5"/>'],
+ ['chore-laundry-basket','Laundry basket','<path d="M3 9h18l-2 12H5Zm3 0 2-5h8l2 5M8 13v4m4-4v4m4-4v4"/>'],
+ ['chore-spray','Cleaning spray bottle','<path d="M9 3h10v3h-5v4l3 3v8H6v-8l4-4V6H9Zm5 3 4 4M9 16h5"/>'],
  ['eurodollar','Eurodollar / Euro dollars / €$','<path d="M10 6C5 2 2 7 2 12s3 10 8 6M1 10h7m-7 4h6m14-7c-1-3-8-3-8 1 0 5 9 2 9 7 0 4-7 5-10 1m6-14v20"/>'],
  ['toothbrush','Toothbrush','<path d="m3 21 11-11m-1-1 2 2 6-6-2-2Zm2-4 2 2m0-4 2 2m0-4 2 2"/>'],
  ['tooth','Tooth','<path d="M12 5C8 2 3 3 3 8c0 4 2 5 2 9 0 5 4 5 4 0 0-4 6-4 6 0 0 5 4 5 4 0 0-4 2-5 2-9 0-5-5-6-9-3Zm0 0 3 2"/>'],

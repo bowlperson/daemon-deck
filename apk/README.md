@@ -1,4 +1,14 @@
-# Latest Android build / v1.24.1 QOL V2
+# Latest Android build / v1.25.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.25.0-qol2.apk)
+
+Adds Non Repeatable to the Calendar scope dropdown; it excludes unlimited and every-day repeats and disables the Repeatable tab while selected. No second Repeatable dropdown entry is added.
+
+Uploaded watch missions receive a cosmetic reward replay on next phone open, including older unpresented completions. The list shows mission names/dates/earnings and animates XP/balance, without granting rewards again. Six new line icons: trash can, trash bag, broom, mop, laundry basket, cleaning spray.
+
+Use [watch 0.3.0](../watch/downloads/daemon-deck-bip6-v0.3.0.zab) for the Notes tab and swipe fixes. Keep the existing bridge. [Details](../docs/WATCH-QOL.md).
+
+# Previous Android build / v1.24.1 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.24.1-qol2.apk)
 

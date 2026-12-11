@@ -54,6 +54,7 @@ public class WatchProvider extends ContentProvider {
     JSONObject result=new JSONObject(WatchWorker.run(getContext(),r.getJSONObject("completion").toString()));
     out.put("requestId",r.getJSONObject("completion").getString("requestId")).put("result",result);
    }else if("list".equals(r.optString("op"))){
+    if("notes".equals(r.optString("mode"))){WatchPresentation.notes(new JSONObject(WatchStore.load(getContext())).getString("state"),r,out);response.putString("json",out.toString());return response;}
     String snapshot=getContext().getSharedPreferences("watch",0).getString("snapshot","");JSONObject cached=snapshot.isEmpty()?new JSONObject():new JSONObject(snapshot);
     if(cached.optLong("revision",-1)!=WatchStore.revision(getContext())||System.currentTimeMillis()-cached.optLong("updatedAt")>60000){
      JSONObject job=new JSONObject().put("requestId","projection_"+UUID.randomUUID().toString()).put("op","snapshot");
@@ -63,7 +64,7 @@ public class WatchProvider extends ContentProvider {
     }
     WatchPresentation.list(snapshot,r,out,System.currentTimeMillis());
    }
-   else if("detail".equals(r.optString("op"))){String text=WatchPresentation.details(new JSONObject(WatchStore.load(getContext())).getString("state"),getContext().getSharedPreferences("watch",0).getString("snapshot","{}"),r.getString("id"));int start=r.optInt("offset",0);if(start<0||start>text.length())throw new IllegalArgumentException();int end=Math.min(start+500,text.length());if(end<text.length()&&Character.isHighSurrogate(text.charAt(end-1)))end--;out.put("id",r.getString("id")).put("offset",start).put("next",end).put("done",end>=text.length()).put("text",text.substring(start,end));}
+   else if("detail".equals(r.optString("op"))){String text="notes".equals(r.optString("mode"))?WatchPresentation.noteDetails(new JSONObject(WatchStore.load(getContext())).getString("state"),r.getString("id")):WatchPresentation.details(new JSONObject(WatchStore.load(getContext())).getString("state"),getContext().getSharedPreferences("watch",0).getString("snapshot","{}"),r.getString("id"));int start=r.optInt("offset",0);if(start<0||start>text.length())throw new IllegalArgumentException();int end=Math.min(start+500,text.length());if(end<text.length()&&Character.isHighSurrogate(text.charAt(end-1)))end--;out.put("id",r.getString("id")).put("offset",start).put("next",end).put("done",end>=text.length()).put("text",text.substring(start,end));}
    else if("icon".equals(r.optString("op"))){String key=r.getString("key");if(!key.matches("[a-f0-9]{64}"))throw new IllegalArgumentException();java.io.File file=new java.io.File(getContext().getCacheDir(),"watch-"+key+".bin");byte[] data=java.nio.file.Files.readAllBytes(file.toPath());if(data.length>2450)throw new IllegalArgumentException();out.put("key",key).put("data",android.util.Base64.encodeToString(data,android.util.Base64.NO_WRAP));}
    else out.put("error","unsupported");
    if(out.toString().getBytes(StandardCharsets.UTF_8).length>3584)throw new IllegalArgumentException();
