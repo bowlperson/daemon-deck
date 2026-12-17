@@ -1,4 +1,12 @@
-# Latest Android build / v1.25.0 QOL V2
+# Latest Android build / v1.26.0 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.26.0-qol2.apk)
+
+Field Patch heals 20 HP per destroyed circuit and bypasses/does not spend combat recovery. Overclock removes 75% of enemy mana. Enemy Info now offers Escape with confirmation: encounter failure, no rewards, both streaks reset. New missions have blank optional estimated minutes; existing estimates are preserved. User-made reward cards are compact and borderless, retaining all actions.
+
+Install phone first, then [watch 0.4.0](../watch/downloads/daemon-deck-bip6-v0.4.0.zab). The existing bridge remains compatible. [Detailed rules and validation](../docs/QOL-26.md).
+
+# Previous Android build / v1.25.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.25.0-qol2.apk)
 

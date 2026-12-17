@@ -11,7 +11,7 @@ import {insetWidget} from '../lib/layout';
 const C={bg:0x080b10,panel:0x131b25,text:0xe4edf4,muted:0x94a7b8,signal:0xe6b800,warn:0xffaa66};
 Page({
  onInit(){
-  ui.setStatusBarVisible(false);this.storage=new LocalStorage();this.widgets=[];this.mode='today';this.page=0;this.seq=0;this.port=0;this.busy=false;this.connected=false;this.view='list';this.message='Connecting…';
+  ui.setStatusBarVisible(false);this.storage=new LocalStorage();this.widgets=[];this.mode='today';this.scope='today';this.sort='due';this.page=0;this.seq=0;this.port=0;this.busy=false;this.connected=false;this.view='list';this.message='Connecting…';
   this.cache=this.storage.getItem('pages',{})||{};if(typeof this.cache!=='object'||Array.isArray(this.cache))this.cache={};
   const queue=this.storage.getItem('completions',[]);this.queue=Array.isArray(queue)?queue.filter(validCompletion):[];this.assets=this.storage.getItem('icons',{})||{};this.assetBusy=false;this.failedIcons=new Set();
   ble.createConnect((_i,data)=>this.receive(data));
@@ -30,8 +30,11 @@ Page({
   if(this.view==='upload')return this.drawUpload();
   if(this.view==='info')return this.drawInfo();if(this.view==='discard')return this.drawDiscard();
   this.widget(ui.widget.IMG,{x:14,y:10,w:24,h:24,src:'brand.png'});this.text(this.mode==='notes'?'DAEMON / NOTES':'DAEMON / MISSIONS',48,8,326,30,19,C.signal);
-  this.button('Today',14,46,116,42,()=>this.choose('today'),this.mode==='today');this.button('All',137,46,116,42,()=>this.choose('all'),this.mode==='all');this.button('Notes',260,46,116,42,()=>this.choose('notes'),this.mode==='notes');
-  const p=this.cache[this.mode+':'+this.page],stamp=p?new Date(p.updatedAt):null;
+  const scopes=['today','all','overdue','repeatable'],labels={today:'Today',all:'All',overdue:'Overdue',repeatable:'Repeatable'};
+  this.button(labels[this.scope],14,46,116,42,()=>this.choose(this.mode==='notes'?this.scope:scopes[(scopes.indexOf(this.scope)+1)%scopes.length]),this.mode!=='notes');
+  this.button({due:'Due Date',urgency:'Urgency',recent:'Most Recent'}[this.sort],137,46,116,42,()=>{const sorts=['due','urgency','recent'];this.sort=sorts[(sorts.indexOf(this.sort)+1)%sorts.length];this.choose(this.scope);});
+  this.button('Notes',260,46,116,42,()=>this.choose('notes'),this.mode==='notes');
+  const p=this.cache[this.cacheKey()],stamp=p?new Date(p.updatedAt):null;
   this.text(this.connected?this.message:'Phone is not connected',16,94,358,23,15,this.connected?C.muted:C.warn);
   if(this.mode==='notes'&&p&&validPage(p)){p.rows.forEach((r,i)=>{const y=123+i*58;this.button('',14,y,362,52,()=>{this.selected=r;this.openInfo();});const title=this.text(this.noteTitle(r.title||'Untitled note'),25,y+12,330,30,18);title.addEventListener(ui.event.CLICK_UP,()=>this.scheduleTap(()=>{this.selected=r;this.openInfo();}));});}else if(p&&validPage(p)&&p.rows.length)p.rows.forEach((r,i)=>{
    const y=123+i*85,border=/^#[0-9a-f]{6}$/i.test(r.border||'')?parseInt(r.border.slice(1),16):C.signal,pending=this.queue.some(q=>sameOccurrence(q,r));
@@ -73,13 +76,14 @@ Page({
  openInfo(){if(this.uploading)return;this.view='info';const cached=this.storage.getItem('detail',null);this.infoText=cached?.id===this.selected.id&&cached?.mode===this.mode?cached.text:'';this.infoDone=!!this.infoText;if(this.connected){this.infoText='';this.infoDone=false;}this.draw();if(this.connected)this.request('detail',{id:this.selected.id,offset:0});},
  textHeight(text,size,width){try{return Math.max(size+8,ui.getTextLayout(text,{text_size:size,text_width:width}).height+8);}catch{return Math.max(size+8,Math.ceil(String(text).length/(width/(size*.58)))*(size+7));}},
  drawInfo(){this.header(this.mode==='notes'?'NOTE':'MISSION INFO');if(!this.infoText){this.text(this.connected?'Loading mission details…':'Phone is not connected. Reconnect to load uncached information.',18,70,354,150,20,C.muted);return;}let y=64;for(let start=0;start<this.infoText.length;start+=500){const block=this.infoText.slice(start,start+500),h=this.textHeight(block,19,350);this.text(block,20,y,350,h,19);y+=h+4;}if(!this.infoDone)this.text('Loading…',18,y,354,30,17,C.muted);},
- choose(mode){if(this.uploading)return;this.mode=mode;this.page=0;this.view='list';this.busy=false;this.sync();},
- turn(delta){if(this.uploading)return;const p=this.cache[this.mode+':'+this.page];if(delta<0&&this.page===0||delta>0&&(!p||(this.page+1)*(this.mode==='notes'?4:3)>=p.total))return;this.page+=delta;this.busy=false;this.sync();},
+ cacheKey(){return this.mode+':'+(this.mode==='notes'||this.sort==='due'?'':this.sort+':')+this.page;},
+ choose(mode){if(this.uploading)return;this.mode=mode;if(mode!=='notes')this.scope=mode;this.page=0;this.view='list';this.busy=false;this.sync();},
+ turn(delta){if(this.uploading)return;const p=this.cache[this.cacheKey()];if(delta<0&&this.page===0||delta>0&&(!p||(this.page+1)*(this.mode==='notes'?4:3)>=p.total))return;this.page+=delta;this.busy=false;this.sync();},
  send(type,payload=''){const b=frame(type,payload,this.port);if(ble.send(b,b.byteLength)===false)throw Error('Disconnected');},
  sync(){if(this.busy||this.uploading&&!this.uploadAfterSync)return;this.busy=true;this.draw();this.armTimeout();try{if(this.port)this.request('list');else this.send(1);}catch{this.offline();}},
  armTimeout(){clearTimeout(this.timeout);this.timeout=setTimeout(()=>this.offline(),this.activeOp==='complete'?22000:10000);},
  offline(){clearTimeout(this.timeout);this.busy=false;this.connected=false;this.assetBusy=false;this.port=0;this.uploading=null;this.uploadAfterSync=false;this.message='Phone is not connected';for(const q of this.queue)q.offline=true;this.saveQueue();this.draw();},
- request(op='list',data={}){if(op!=='icon')this.assetBusy=false;this.seq++;this.activeOp=op;this.busy=true;this.armTimeout();try{this.send(4,JSON.stringify({v:1,op,seq:this.seq,mode:this.mode,page:this.page,...data}));}catch{this.offline();}},
+ request(op='list',data={}){if(op!=='icon')this.assetBusy=false;this.seq++;this.activeOp=op;this.busy=true;this.armTimeout();try{this.send(4,JSON.stringify({v:1,op,seq:this.seq,mode:this.mode,page:this.page,sort:this.sort,...data}));}catch{this.offline();}},
  receive(buffer){
   try{
    const packet=readFrame(buffer);if(packet.type===1){this.port=packet.port;this.request('list');return;}if(packet.type!==4&&packet.type!==5)return;const p=JSON.parse(packet.text);
@@ -87,7 +91,7 @@ Page({
    if(p.seq!==this.seq||p.mode!==this.mode||p.page!==this.page||p.op!==this.activeOp)return;
    clearTimeout(this.timeout);this.busy=false;this.connected=true;this.message='Connected';
    if(p.op==='list'){
-    if(!validPage(p))throw Error('Invalid page');this.cache[this.mode+':'+this.page]=p;const keys=Object.keys(this.cache);while(keys.length>20)delete this.cache[keys.shift()];this.storage.setItem('pages',this.cache);
+    if(!validPage(p))throw Error('Invalid page');this.cache[this.cacheKey()]=p;const keys=Object.keys(this.cache);while(keys.length>20)delete this.cache[keys.shift()];this.storage.setItem('pages',this.cache);
     if(this.uploadAfterSync){this.uploadAfterSync=false;this.uploadNext();return;}this.draw();
    }else if(p.op==='complete'){
     const q=this.uploading?.[0];if(!q||p.requestId!==q.requestId)return;
@@ -100,7 +104,7 @@ Page({
    }else if(p.op==='icon'){this.assetBusy=false;this.storeIcon(p.key,p.data);if(this.view==='list')this.draw();}
   }catch{this.offline();}
  },
- fetchNextIcon(){if(this.busy||this.assetBusy||this.view!=='list')return;const p=this.cache[this.mode+':'+this.page];if(!validPage(p))return;const row=p.rows.find(r=>r.icon?.startsWith('asset:')&&!this.assets[r.icon.slice(6)]&&!this.failedIcons.has(r.icon.slice(6)));if(row){this.assetBusy=true;this.requestedIcon=row.icon.slice(6);this.request('icon',{key:this.requestedIcon});}},
+ fetchNextIcon(){if(this.busy||this.assetBusy||this.view!=='list')return;const p=this.cache[this.cacheKey()];if(!validPage(p))return;const row=p.rows.find(r=>r.icon?.startsWith('asset:')&&!this.assets[r.icon.slice(6)]&&!this.failedIcons.has(r.icon.slice(6)));if(row){this.assetBusy=true;this.requestedIcon=row.icon.slice(6);this.request('icon',{key:this.requestedIcon});}},
  storeIcon(key,png){if(!/^[a-f0-9]{64}$/.test(key)||typeof png!=='string'||png.length>3300)return;const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',bytes=[];let value=0,bits=0;for(const c of png){const n=chars.indexOf(c);if(n<0)continue;value=(value<<6)|n;bits+=6;if(bits>=8){bits-=8;bytes.push((value>>bits)&255);}}const path='icon-'+key+'.png';fs.writeFileSync({path,data:new Uint8Array(bytes).buffer});this.assets[key]='data://'+path;const keys=Object.keys(this.assets);while(keys.length>64){const old=keys.shift();try{fs.rmSync({path:this.assets[old].replace('data://','')});}catch{}delete this.assets[old];}this.storage.setItem('icons',this.assets);},
  onDestroy(){clearInterval(this.poll);clearTimeout(this.timeout);try{this.send(2);}catch{}ble.disConnect();interaction.offGesture();ui.setStatusBarVisible(true);}
 });

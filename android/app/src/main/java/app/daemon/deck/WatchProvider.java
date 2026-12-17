@@ -56,7 +56,7 @@ public class WatchProvider extends ContentProvider {
    }else if("list".equals(r.optString("op"))){
     if("notes".equals(r.optString("mode"))){WatchPresentation.notes(new JSONObject(WatchStore.load(getContext())).getString("state"),r,out);response.putString("json",out.toString());return response;}
     String snapshot=getContext().getSharedPreferences("watch",0).getString("snapshot","");JSONObject cached=snapshot.isEmpty()?new JSONObject():new JSONObject(snapshot);
-    if(cached.optLong("revision",-1)!=WatchStore.revision(getContext())||System.currentTimeMillis()-cached.optLong("updatedAt")>60000){
+    if(cached.optInt("version",0)<2||cached.optLong("revision",-1)!=WatchStore.revision(getContext())||System.currentTimeMillis()-cached.optLong("updatedAt")>60000){
      JSONObject job=new JSONObject().put("requestId","projection_"+UUID.randomUUID().toString()).put("op","snapshot");
      JSONObject result=new JSONObject(WatchWorker.run(getContext(),job.toString()));
      if(!"ready".equals(result.optString("status"))){out.put("error","open_phone");response.putString("json",out.toString());return response;}

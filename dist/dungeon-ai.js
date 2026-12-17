@@ -17,7 +17,7 @@ function conversionTargets(board,type,max,attack){const choices=new Map();const 
 function candidates(v,actor,enemy){const result=movesFor(v,actor).map(move=>({move})),abilities=actor==='enemy'?enemy.abilities:playerAbilities,ap=v.mana[actor];
  for(const a of abilities){const channel=keys.indexOf(a.key),effect=actor==='enemy'?a.effect:a.id;if(ap[channel]<a.cost||actor==='player'&&v.patch>0)continue;
   if((effect==='shield'&&v.shield)||(effect==='cloak'&&v.cloak))continue;
-  if(effect==='patch'&&(v.hp.player>=1400||v.healingUsed>=1300))continue;
+  if(effect==='patch'&&v.hp.player>=1400)continue;
   if(effect==='line'||effect==='recompile'){for(const axis of effect==='recompile'?['row','column']:[a.axis])for(let index=0;index<8;index++)result.push({ability:a.id,target:{axis,index}});continue;}
   if(effect==='forge'){const targets=v.board.map((type,i)=>({type,i,score:neighbors(i).filter(j=>v.board[j]===0).length*10+neighbors(i).filter(j=>v.board[j]===6).length*20})).filter(x=>x.type<=5).sort((a,b)=>b.score-a.score).slice(0,5);for(const x of targets)result.push({ability:a.id,target:x.i});continue;}
   if(effect==='convert'){for(const target of conversionTargets(v.board,0,tierRank(enemy)+1,enemy.attackCircuits))result.push({ability:a.id,target});continue;}
@@ -38,7 +38,7 @@ function preview(before,actor,action,enemy,seed){const v=structuredClone(before)
  };
  if(action.move){r=resolveSwap(v.board,...action.move,random,options);extra=r.extraTurn;}
  if(action.ability){const a=(actor==='enemy'?enemy.abilities:playerAbilities).find(a=>a.id===action.ability),i=keys.indexOf(a.key),effect=actor==='enemy'?a.effect:a.id;ap[i]-=a.cost;
-  if(effect==='overclock'){raw=enemy.weakness.includes('tech')||/robot/i.test(enemy.designation)?100:65;v.mana.enemy=v.mana.enemy.map(n=>Math.floor(n/2));}
+  if(effect==='overclock'){raw=enemy.weakness.includes('tech')||/robot/i.test(enemy.designation)?100:65;v.mana.enemy=v.mana.enemy.map(n=>Math.floor(n/4));}
   if(effect==='cloak')v.cloak=2;
   if(effect==='patch'){v.patch=3;extra=true;}
   if(effect==='shield'){v.shield=true;ap[i]=Math.min(30,ap[i]+2);}
@@ -51,7 +51,7 @@ function preview(before,actor,action,enemy,seed){const v=structuredClone(before)
   raw=r.counts[0]*strike;if(!patch)for(let i=0;i<5;i++)if(attack.includes(keys[i]))raw+=r.counts[i+1]*7;
   if(actor==='enemy'&&raw>0&&v.tactics.counterBoost){raw+=v.tactics.counterBoost;v.tactics.counterBoost=0;}
   if(!patch)for(let i=0;i<5;i++)if(actor==='enemy'?enemy.abilities.some(a=>a.key===keys[i]):!(v.tactics.lockTurns&&v.tactics.lockedIndex===i))ap[i]=Math.min(30,ap[i]+r.counts[i+1]);
-  heal(v,actor,r.stim*20,enemy);if(patch)heal(v,actor,r.frames.reduce((n,f)=>n+f.cleared.length,0)*10,enemy);
+  heal(v,actor,r.stim*20,enemy);if(patch)v.hp.player=Math.min(1400,v.hp.player+r.frames.reduce((n,f)=>n+f.cleared.length,0)*20);
   extra=r.extraTurn;if(patch){v.patch=r.forceEnd||r.doubleWildcard?0:v.patch-1;extra=v.patch>0;}
  }
  mainBlocked=hit(actor,raw,{critical:true});if(r?.mineDamage)hit(other(actor),r.mineDamage,{self:true});
@@ -60,7 +60,7 @@ function preview(before,actor,action,enemy,seed){const v=structuredClone(before)
  return {v,extra,result:r};
 }
 function manaValue(v,actor,enemy){return (actor==='enemy'?enemy.abilities:playerAbilities).reduce((sum,a)=>{const n=v.mana[actor][keys.indexOf(a.key)];return sum+Math.min(n,a.cost)*2.5+Math.max(0,n-a.cost)*.7+(n>=a.cost?12:0);},0);}
-function position(v,enemy){if(v.hp.enemy<=0)return -200000;if(v.hp.player<=0)return 200000;return -v.hp.player*1.15+v.hp.enemy*1.5+manaValue(v,'enemy',enemy)-manaValue(v,'player',enemy)*.75+v.mechanics.turrets.reduce((n,t)=>n+(t.owner==='enemy'?70:-70),0)+(v.shield?25:0)-(v.cloak?20:0)+(v.patch?Math.min(90,1400-v.hp.player,1300-v.healingUsed)*-1:0)+(v.mechanics.devices||[]).reduce((n,d)=>n+(d.owner==='enemy'?1:-1)*(d.type===15?40:55),0)+v.board.filter(n=>n===6).length*3;}
+function position(v,enemy){if(v.hp.enemy<=0)return -200000;if(v.hp.player<=0)return 200000;return -v.hp.player*1.15+v.hp.enemy*1.5+manaValue(v,'enemy',enemy)-manaValue(v,'player',enemy)*.75+v.mechanics.turrets.reduce((n,t)=>n+(t.owner==='enemy'?70:-70),0)+(v.shield?25:0)-(v.cloak?20:0)+(v.patch?Math.min(90,1400-v.hp.player)*-1:0)+(v.mechanics.devices||[]).reduce((n,d)=>n+(d.owner==='enemy'?1:-1)*(d.type===15?40:55),0)+v.board.filter(n=>n===6).length*3;}
 function terrainRank(v,actor,cells){let value=0;for(const o of v.mechanics.falling){if(cells.has(o.cell)){value+=o.type===11?8:-4;continue;}const drop=[...cells].filter(i=>i%8===o.cell%8&&(o.type===11||i>o.cell)).length;if(o.type===11&&o.fallen+drop>=2)value-=(o.owner===actor?Math.ceil(o.power/2):o.power)*1.5+((o.owner===actor?Math.ceil(o.power/2):o.power)>=v.hp[actor]?500:0);if(o.type===7&&o.fallen+drop>=4)value+=15;}
  for(const t of v.mechanics.turrets){const drop=[...cells].filter(i=>i%8===t.cell%8&&i>t.cell).length;if(cells.has(t.cell)||(t.fallen+drop>=2||Math.floor(t.cell/8)+drop>=7))value+=t.owner===actor?-70:70;}return value;}
 function quickRank(v,actor,action,enemy){if(action.pass)return -999;const attack=actor==='enemy'?enemy.attackCircuits:enemy.weakness;if(action.ability){const a=(actor==='enemy'?enemy.abilities:playerAbilities).find(a=>a.id===action.ability),effect=actor==='enemy'?a.effect:a.id;if(effect==='line'||effect==='recompile'){const cells=new Set(Array.from({length:8},(_,j)=>action.target.axis==='row'?action.target.index*8+j:j*8+action.target.index));return [...cells].reduce((n,i)=>n+(v.board[i]===0?28:8),0)+terrainRank(v,actor,cells);}return 70;}

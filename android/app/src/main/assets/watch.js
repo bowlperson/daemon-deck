@@ -1,13 +1,13 @@
 import {effectiveDeadline} from './timing.js';
-import {orderedMissions} from './mission-filters.js';
+import {shortRepeatMission,orderedMissions} from './mission-filters.js';
 import {urgencyPalette} from './urgency.js';
 import {complete,xpFor,coinsFor} from './engine.js';
 import {processMissionLifecycle,repeatCutoff} from './mission-lifecycle.js';
 export function watchSnapshot(state,now=Date.now(),iconFor=m=>m.icon||'⌁'){
  const rows=orderedMissions(state.missions.filter(m=>m.status==='active'),{deadline:m=>effectiveDeadline(state,m)}).map(m=>({
   id:m.id,title:m.title,kind:m.kind==='side'?'side':'main',due:m.repeatable||!effectiveDeadline(state,m)?'':new Date(effectiveDeadline(state,m)).toISOString(),repeatable:!!m.repeatable,
-  seriesId:m.seriesId,occurrence:m.occurrence,uses:m.completedUses||0,icon:iconFor(m),border:urgencyPalette(state)[(m.urgency||1)-1],steps:m.subtasks.filter(t=>!t.done).length,xp:xpFor(m),coins:coinsFor(m)
- }));return {version:1,updatedAt:now,rows};
+  seriesId:m.seriesId,occurrence:m.occurrence,uses:m.completedUses||0,urgency:m.urgency||1,createdAt:m.createdAt,shortRepeat:shortRepeatMission(m),icon:iconFor(m),border:urgencyPalette(state)[(m.urgency||1)-1],steps:m.subtasks.filter(t=>!t.done).length,xp:xpFor(m),coins:coinsFor(m)
+ }));return {version:2,updatedAt:now,rows};
 }
 export function watchDay(value){if(!value||!Number.isFinite(new Date(value).getTime()))return '';const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 export function watchList(snapshot,mode='today',now=Date.now()){const day=watchDay(now);return snapshot.rows.filter(m=>mode==='all'||!m.repeatable&&watchDay(m.due)===day);}

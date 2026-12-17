@@ -1,3 +1,13 @@
+# Bip 6 companion 0.4.0 — cycling scope and sorting
+
+Install [phone 1.26.0](../apk/daemon-deck-v1.26.0-qol2.apk), then [watch 0.4.0](downloads/daemon-deck-bip6-v0.4.0.zab). Keep bridge daemon0.2.0. Upload pending completions before updating in place.
+
+Left control cycles Today → All → Overdue → Repeatable → Today. Middle control cycles Due Date → Urgency → Most Recent → Due Date. They work together and reset to Today/Due Date at app startup. Urgency puts 5 first, using earliest due date within each level. Most Recent uses creation time. Overdue excludes undated unlimited quests; Repeatable includes unlimited and every-day quests. Cache keys include the sort, preventing old due-date pages appearing under another order. Notes is still the right control with four rows/page; selecting Notes preserves the last mission scope/sort. Tapping the left control from Notes returns to that scope.
+
+[Source ZIP](downloads/daemon-deck-bip6-v0.4.0-source.zip). [Rules and validation](../docs/QOL-26.md). No new bridge operations or permissions are required.
+
+# Earlier releases and setup
+
 # Bip 6 companion 0.3.0 — Notes and swipe priority
 
 Install [phone 1.25.0](../apk/daemon-deck-v1.25.0-qol2.apk) first, then [watch 0.3.0](downloads/daemon-deck-bip6-v0.3.0.zab). Keep the existing Gadgetbridge Daemon bridge 0.2.0. No re-pairing or new permissions. Upload any pending offline completions before updating; update in place without uninstalling to preserve local storage.
