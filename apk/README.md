@@ -1,4 +1,12 @@
-# Latest Android build / v1.26.0 QOL V2
+# Latest Android build / v1.26.1 QOL V2
+
+[Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.26.1-qol2.apk)
+
+Fixes mission sync failing while Notes worked: the new v2 mission snapshot was rejected by a v1-only persistence layer. Supports both versions and retains urgency, creation time and repeat classification. Saved mission state and completion receipts are unchanged.
+
+Install over the existing phone app and open it once, then Sync on the watch. [Watch 0.4.1](../watch/downloads/daemon-deck-bip6-v0.4.1.zab) improves error messages and processing timeout. Keep the current bridge; no reinstall, re-pair or data reset is needed. [Diagnosis and checks](../docs/WATCH-SYNC-FIX.md).
+
+# Previous Android build / v1.26.0 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.26.0-qol2.apk)
 

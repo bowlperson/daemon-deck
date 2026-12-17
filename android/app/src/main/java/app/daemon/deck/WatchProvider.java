@@ -19,11 +19,7 @@ public class WatchProvider extends ContentProvider {
   if(WatchStore.revision(c)!=expected)return false;
   if(!enabled(c)||json==null||json.length()>8*1024*1024)return false;
   try{
-   JSONObject in=new JSONObject(json),out=new JSONObject();if(in.getInt("version")!=1)return false;
-   JSONArray rows=in.getJSONArray("rows"),safe=new JSONArray();if(rows.length()>10000)return false;
-   String[] keys={"id","title","due","kind","repeatable","seriesId","occurrence","uses","icon","border","steps","xp","coins"};
-   for(int i=0;i<rows.length();i++){JSONObject r=rows.getJSONObject(i),s=new JSONObject();if(r.getString("id").length()>200||r.getString("title").length()>2000)return false;for(String key:keys)if(r.has(key))s.put(key,r.get(key));safe.put(s);}
-   out.put("version",1).put("revision",expected).put("updatedAt",System.currentTimeMillis()).put("rows",safe);
+   JSONObject out=WatchProjection.sanitize(json,expected,System.currentTimeMillis());
    return c.getSharedPreferences("watch",0).edit().putString("snapshot",out.toString()).commit();
   }catch(Exception e){return false;}
  }}

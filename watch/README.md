@@ -1,3 +1,13 @@
+# Mission sync hotfix — watch 0.4.1 / phone 1.26.1
+
+Install [phone 1.26.1](../apk/daemon-deck-v1.26.1-qol2.apk) over the existing app and open it once. Update [watch 0.4.1](downloads/daemon-deck-bip6-v0.4.1.zab) in place, then Sync. Keep the current bridge and pairing. Do not uninstall or clear local storage; offline completions remain preserved.
+
+The v2 projection produced by the last update was rejected by native v1-only persistence, while Notes read canonical state directly. The phone fix accepts/preserves v2 metadata and rebuilds the projection automatically. Watch server/data errors now say Connected with the actual error, keeping cached pages and unsent completions. Icon fetching pauses during a mission-data error so an icon response cannot hide it. Mission requests wait up to 22 seconds for background processing (native worker can take up to 18); Notes remains fast. No filter or UI reset is required.
+
+[Details/tests](../docs/WATCH-SYNC-FIX.md) · [Watch source](downloads/daemon-deck-bip6-v0.4.1-source.zip).
+
+# Previous releases
+
 # Bip 6 companion 0.4.0 — cycling scope and sorting
 
 Install [phone 1.26.0](../apk/daemon-deck-v1.26.0-qol2.apk), then [watch 0.4.0](downloads/daemon-deck-bip6-v0.4.0.zab). Keep bridge daemon0.2.0. Upload pending completions before updating in place.

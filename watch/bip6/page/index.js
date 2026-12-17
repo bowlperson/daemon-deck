@@ -81,17 +81,17 @@ Page({
  turn(delta){if(this.uploading)return;const p=this.cache[this.cacheKey()];if(delta<0&&this.page===0||delta>0&&(!p||(this.page+1)*(this.mode==='notes'?4:3)>=p.total))return;this.page+=delta;this.busy=false;this.sync();},
  send(type,payload=''){const b=frame(type,payload,this.port);if(ble.send(b,b.byteLength)===false)throw Error('Disconnected');},
  sync(){if(this.busy||this.uploading&&!this.uploadAfterSync)return;this.busy=true;this.draw();this.armTimeout();try{if(this.port)this.request('list');else this.send(1);}catch{this.offline();}},
- armTimeout(){clearTimeout(this.timeout);this.timeout=setTimeout(()=>this.offline(),this.activeOp==='complete'?22000:10000);},
+ armTimeout(){clearTimeout(this.timeout);this.timeout=setTimeout(()=>this.offline(),(this.activeOp==='complete'||this.activeOp==='list'&&this.mode!=='notes')?22000:10000);},
  offline(){clearTimeout(this.timeout);this.busy=false;this.connected=false;this.assetBusy=false;this.port=0;this.uploading=null;this.uploadAfterSync=false;this.message='Phone is not connected';for(const q of this.queue)q.offline=true;this.saveQueue();this.draw();},
  request(op='list',data={}){if(op!=='icon')this.assetBusy=false;this.seq++;this.activeOp=op;this.busy=true;this.armTimeout();try{this.send(4,JSON.stringify({v:1,op,seq:this.seq,mode:this.mode,page:this.page,sort:this.sort,...data}));}catch{this.offline();}},
  receive(buffer){
-  try{
-   const packet=readFrame(buffer);if(packet.type===1){this.port=packet.port;this.request('list');return;}if(packet.type!==4&&packet.type!==5)return;const p=JSON.parse(packet.text);
-   if(p.error){if(p.seq!==undefined&&p.seq!==this.seq)return;if(p.error==='icon_unavailable'){clearTimeout(this.timeout);this.busy=false;this.assetBusy=false;this.failedIcons.add(this.requestedIcon);this.draw();return;}clearTimeout(this.timeout);this.busy=false;this.connected=false;this.uploading=null;this.message=p.error==='sharing_disabled'?'Sharing is off on phone':p.error==='bridge_denied'?'Update the matching phone and bridge APKs':'Open the phone app and retry';if(p.error==='sharing_disabled'){this.cache={};this.storage.removeItem('pages');this.storage.removeItem('detail');}this.draw();return;}
+  let responded=false;try{
+   const packet=readFrame(buffer);if(packet.type===1){this.port=packet.port;this.request('list');return;}if(packet.type!==4&&packet.type!==5)return;responded=true;const p=JSON.parse(packet.text);
+   if(p.error){if(p.seq!==undefined&&p.seq!==this.seq)return;if(p.error==='icon_unavailable'){clearTimeout(this.timeout);this.busy=false;this.assetBusy=false;this.failedIcons.add(this.requestedIcon);this.draw();return;}clearTimeout(this.timeout);this.busy=false;this.connected=true;this.dataError=true;this.uploading=null;this.message=p.error==='sharing_disabled'?'Connected · sharing is off':p.error==='bridge_denied'?'Connected · bridge access denied':p.error==='open_phone'?'Connected · open phone, then Sync':'Connected · mission data failed; retry Sync';if(p.error==='sharing_disabled'){this.cache={};this.storage.removeItem('pages');this.storage.removeItem('detail');}this.draw();return;}
    if(p.seq!==this.seq||p.mode!==this.mode||p.page!==this.page||p.op!==this.activeOp)return;
    clearTimeout(this.timeout);this.busy=false;this.connected=true;this.message='Connected';
    if(p.op==='list'){
-    if(!validPage(p))throw Error('Invalid page');this.cache[this.cacheKey()]=p;const keys=Object.keys(this.cache);while(keys.length>20)delete this.cache[keys.shift()];this.storage.setItem('pages',this.cache);
+    if(!validPage(p))throw Error('Invalid page');this.dataError=false;this.cache[this.cacheKey()]=p;const keys=Object.keys(this.cache);while(keys.length>20)delete this.cache[keys.shift()];this.storage.setItem('pages',this.cache);
     if(this.uploadAfterSync){this.uploadAfterSync=false;this.uploadNext();return;}this.draw();
    }else if(p.op==='complete'){
     const q=this.uploading?.[0];if(!q||p.requestId!==q.requestId)return;
@@ -102,9 +102,9 @@ Page({
     // Keep the detail a single vertically scrollable page; do not reset its scroll as chunks arrive.
     if(p.done){this.storage.setItem('detail',{id:p.id,mode:this.mode,text:this.infoText});this.draw();}else this.request('detail',{id:p.id,offset:p.next});
    }else if(p.op==='icon'){this.assetBusy=false;this.storeIcon(p.key,p.data);if(this.view==='list')this.draw();}
-  }catch{this.offline();}
+  }catch{if(responded){clearTimeout(this.timeout);this.busy=false;this.connected=true;this.assetBusy=false;this.uploading=null;this.dataError=true;this.message='Connected · data error; retry Sync';this.draw();}else this.offline();}
  },
- fetchNextIcon(){if(this.busy||this.assetBusy||this.view!=='list')return;const p=this.cache[this.cacheKey()];if(!validPage(p))return;const row=p.rows.find(r=>r.icon?.startsWith('asset:')&&!this.assets[r.icon.slice(6)]&&!this.failedIcons.has(r.icon.slice(6)));if(row){this.assetBusy=true;this.requestedIcon=row.icon.slice(6);this.request('icon',{key:this.requestedIcon});}},
+ fetchNextIcon(){if(this.dataError||this.busy||this.assetBusy||this.view!=='list')return;const p=this.cache[this.cacheKey()];if(!validPage(p))return;const row=p.rows.find(r=>r.icon?.startsWith('asset:')&&!this.assets[r.icon.slice(6)]&&!this.failedIcons.has(r.icon.slice(6)));if(row){this.assetBusy=true;this.requestedIcon=row.icon.slice(6);this.request('icon',{key:this.requestedIcon});}},
  storeIcon(key,png){if(!/^[a-f0-9]{64}$/.test(key)||typeof png!=='string'||png.length>3300)return;const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',bytes=[];let value=0,bits=0;for(const c of png){const n=chars.indexOf(c);if(n<0)continue;value=(value<<6)|n;bits+=6;if(bits>=8){bits-=8;bytes.push((value>>bits)&255);}}const path='icon-'+key+'.png';fs.writeFileSync({path,data:new Uint8Array(bytes).buffer});this.assets[key]='data://'+path;const keys=Object.keys(this.assets);while(keys.length>64){const old=keys.shift();try{fs.rmSync({path:this.assets[old].replace('data://','')});}catch{}delete this.assets[old];}this.storage.setItem('icons',this.assets);},
  onDestroy(){clearInterval(this.poll);clearTimeout(this.timeout);try{this.send(2);}catch{}ble.disConnect();interaction.offGesture();ui.setStatusBarVisible(true);}
 });

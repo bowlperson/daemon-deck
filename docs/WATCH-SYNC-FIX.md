@@ -1,0 +1,9 @@
+# Mission projection regression — 1.26.1 / 0.4.1
+
+Confirmed code defect in 1.26.0: watchSnapshot emitted version 2 so urgency/creation-time/short-repeat fields could drive watch filters. WatchProvider.save still rejected anything except version 1, stripped those fields and wrote version 1. Projection regeneration consequently failed, while Notes worked because its provider branch read canonical notes directly. The watch marked phone-side errors as disconnected and displayed only some old cached pages.
+
+WatchProjection.sanitize is now the native persistence boundary: it accepts versions 1 and 2, preserves the input version and new metadata, and still rejects unsupported versions/oversize text. WatchProvider.save delegates to it; existing revision/signature/sharing checks remain. The new regression test feeds actual watchSnapshot output through the native sanitizer and presentation across every mission scope/sort. This covers the save/read boundary that earlier presentation-only checks missed.
+
+Watch 0.4.1 treats valid server responses and malformed list data as connection-alive data errors, keeps cache/queue and stops icon fetches from overwriting the error. Actual transport timeouts/failures still mark offline. Mission list timeout is 22 seconds to exceed the native worker's 18-second maximum. Notes uses the original shorter timeout. No state, receipts, XP or queued completion keys are reset.
+
+Install the phone hotfix over the existing app and open once, then Sync. Update watch in place for the clearer status/timeout. No re-pair, uninstall, cache clear or new bridge is needed. 383 tests pass, including the real-Java projection-boundary regression and watch error/cache handling; Android/watch builds, package metadata and artifact checks pass. Physical-device confirmation remains pending.
