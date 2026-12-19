@@ -1,4 +1,12 @@
-# Latest Android build / v1.26.1 QOL V2
+# Latest Android build / v1.27.0 QOL V2
+
+[Download APK](https://raw.githubusercontent.com/bowlperson/daemon-deck/refs/heads/QOL_V2/apk/daemon-deck-v1.27.0-qol2.apk)
+
+Colored note sheets with matching editors/readers. Creation saves automatically as you type; editing still requires Save. Normal health is 2,000 HP with uncapped mission healing as Overheal. The overdue-mission healing penalty is removed. Buffout now doubles Attribute weakness circuit damage and gives 1.5× Strike damage, without the former recovery capacity/+10 effect.
+
+Install over the existing phone app. Current HP and saved data are preserved. Keep watch 0.4.1 and bridge 0.2.0; no re-pairing is needed. [Rules and checks](../docs/QOL-27.md).
+
+# Previous Android build / v1.26.1 QOL V2
 
 [Download APK](https://github.com/bowlperson/daemon-deck/raw/refs/heads/QOL_V2/apk/daemon-deck-v1.26.1-qol2.apk)
 

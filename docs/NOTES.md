@@ -1,3 +1,9 @@
+# Colored notes and automatic creation saves — 1.27.0-qol2
+
+New notes save immediately as content is entered, with no Save button. Existing edits remain drafts until Save. Reader, editor and two-column tiles share the chosen sheet color and contrasting ink. Full keyboard panning/docking, search, pins, checklists, images, selection and mission tools are retained. [Current behavior and checks](QOL-27.md).
+
+The following sections document earlier releases.
+
 # Notes toolbar update — 1.23.0-qol2
 
 The writing area expands within the existing note dialog. A note-only toolbar offers bullets, checklist markers, image upload and Save, with arrows to access bold, italic, heading, strikethrough, underline, highlight, quote, inline code and Preview. Formatting wraps selected text in lightweight markers; Preview and saved/linked notes render the styling safely. HTML in note text is escaped. Enter continues bullets/checklists; Enter on an empty list item exits the list. Shift+Enter inserts a plain newline. On keyboard resize, the note dialog uses the available viewport and hides secondary controls while preserving the toolbar and Save. This affects note creation/editing only.
