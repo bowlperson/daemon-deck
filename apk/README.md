@@ -1,4 +1,12 @@
-# Latest Android build / v1.27.0 QOL V2
+# Latest Android build / v1.27.1 QOL V2
+
+[Download APK](https://raw.githubusercontent.com/bowlperson/daemon-deck/refs/heads/QOL_V2/apk/daemon-deck-v1.27.1-qol2.apk)
+
+Restores the original small note cards: subtle color tint, colored left edge, original spacing and theme text. The reader and editor now match that original card treatment. Solid-colored sheets and folded corners are removed. Automatic creation saves, explicit edit Save, keyboard behavior and all Dungeon changes remain included.
+
+Install over the existing phone app. No watch or bridge update needed. Browser checks at 320px/390px portrait and 844px landscape verify matching card/editor colors, creation/edit save behavior and keyboard docking. Signed APK and asset parity verified.
+
+# Previous Android build / v1.27.0 QOL V2
 
 [Download APK](https://raw.githubusercontent.com/bowlperson/daemon-deck/refs/heads/QOL_V2/apk/daemon-deck-v1.27.0-qol2.apk)
 

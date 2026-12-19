@@ -1,3 +1,9 @@
+# Original card appearance restored — 1.27.1-qol2
+
+Note tiles retain their original subtle tint, colored left edge, spacing and theme text. The editor and reader share that same tint and edge treatment, rather than solid paper colors. New-note autosave and explicit Save for existing edits remain. Keyboard docking/panning and all note features are retained.
+
+Validated in Chromium at 320px/390px portrait and 844px landscape: exact card/editor background, text, left-edge color and width matches; creation autosave, manual edit save and keyboard docking. Signed Android build verified. Physical phone testing remains pending.
+
 # Colored notes and automatic creation saves — 1.27.0-qol2
 
 New notes save immediately as content is entered, with no Save button. Existing edits remain drafts until Save. Reader, editor and two-column tiles share the chosen sheet color and contrasting ink. Full keyboard panning/docking, search, pins, checklists, images, selection and mission tools are retained. [Current behavior and checks](QOL-27.md).

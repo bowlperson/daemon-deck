@@ -1,3 +1,5 @@
+> Appearance correction in phone 1.27.1: original note cards restored (subtle tint, colored edge, original layout and theme text). Reader/editor now match those cards. Automatic creation saves, explicit edit Save and all health/Buffout rules below remain current. See [Notes](NOTES.md).
+
 # QOL V2 — colored notes, Overheal and Buffout
 
 Phone 1.27.0-qol2 (Android version code 66). Install over the current app; existing notes, missions, encounters and current HP are preserved. No watch or bridge reinstall, permissions or pairing changes.
